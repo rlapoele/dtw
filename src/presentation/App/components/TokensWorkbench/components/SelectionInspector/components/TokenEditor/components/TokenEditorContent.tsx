@@ -89,7 +89,7 @@ export function TokenEditorContent({
           {editable && !targetUnavailable && <TokenValueComparison feedback={editor.feedback} />}
         </div>
       </InspectorHeading>
-      <div className="px-6 mobile:px-4">
+      <div className="px-4">
         <InspectorSection title="Token details" open={sections.edit} onToggle={() => toggleSection("edit")}
           badge={!sections.edit && dirty ? "Unapplied changes" : !editable ? "Inspection only" : undefined}
           footer={<div className="pb-4">
@@ -227,7 +227,7 @@ export function TokenEditorContent({
       </div>
       <Tabs.Root value={tab} onValueChange={selectTab}>
         <TokenEditorTabs />
-        <Tabs.Panel value={tab} className="editor-body bg-surface px-6 pb-6 mobile:px-4 mobile:pb-4">
+        <Tabs.Panel value={tab} className="editor-body bg-surface px-4 pb-6 mobile:pb-4">
           {tab === "authored" ? <>
             {token.layer === "component" && (
               <p role="status" className="helper text-muted-foreground">

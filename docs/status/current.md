@@ -14,13 +14,14 @@
 
 Navigation and inspector horizontal insets now follow the
 [shared padding convention](../project/presentation-conventions.md#side-panel-horizontal-padding--29-november-2026):
-24px at the default root size, 16px on mobile. Following user feedback,
-toggle-bearing headers retain 6px outer padding so the chevrons, rather than
-the button hit-area edges, align with content; collapsed rails stay compact.
-This aligns token/ramp title blocks, group/ramp content, ramp actions, project
+16px at the default root size at every breakpoint, without horizontal breakpoint
+variants, following the user's refinement. Expanded chevron buttons are offset
+outward to align their icon centres; collapsed rails stay compact.
+This covers token/ramp title blocks, group/ramp content, ramp actions, project
 content and navigation/header spacing. Presentation typecheck and whitespace
-checks passed. Initial live desktop inspection confirmed 24px content insets and
-inspector collapse/reopen. Mobile and ramp variants were source-reviewed only.
+checks passed after the refinement. The live tablet empty inspector was visually
+checked; the earlier desktop collapse/reopen check predates this refinement.
+Other variants were source-reviewed only.
 Implementing-agent review; human visual acceptance pending. No broader
 qualification restarted. Suggested commit: `style: align side-panel horizontal padding`.
 

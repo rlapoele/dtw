@@ -17,7 +17,7 @@ export function InspectorHeader({
   onToggle: () => void;
 }) {
   return (
-    <div className="inspector-header shrink-0 flex items-center gap-2 p-1.5 mobile:px-4 min-w-0">
+    <div className={`inspector-header shrink-0 flex items-center gap-2 py-1.5 min-w-0 ${inspectorExpanded ? "px-4" : "px-1.5"}`}>
       <InspectorToggle expanded={inspectorExpanded} onToggle={onToggle} />
         <div aria-hidden={!inspectorExpanded} className="inspector-heading-label min-w-0">
           <h2 className="text-caption font-semibold text-muted-foreground">{title}</h2>

@@ -56,7 +56,7 @@ export function SelectionInspector({
                 requestSource={() => requestSource(selection.id)}
               />
             ) : (
-              <div className="empty flex min-h-full flex-col justify-center px-6 py-5 mobile:px-4 text-center text-muted-foreground">
+              <div className="empty flex min-h-full flex-col justify-center px-4 py-5 text-center text-muted-foreground">
                 <h2 className="text-foreground text-base/normal">
                   {selection ? "Preparing inspection…" : "Nothing selected"}
                 </h2>

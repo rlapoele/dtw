@@ -13,7 +13,7 @@ export function GroupInspector({
   requestSource: () => Promise<string>;
 }) {
   return (
-    <div className="px-6 py-5 mobile:px-4">
+    <div className="px-4 py-5">
       <p className="text-caption text-muted-foreground">Group · Read only</p>
       <h2 className="text-inspector font-semibold wrap-anywhere">
         {entry?.authored.localName || "(unnamed group)"}

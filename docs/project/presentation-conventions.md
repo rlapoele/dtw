@@ -639,13 +639,12 @@ This supersedes the navigation placement in Increment 007 AC-24 and Increment
 
 ## Side-panel horizontal padding — 29 November 2026
 
-At the user's request, expanded navigation and project/group/token/ramp inspector
-content uses `px-6` (1.5rem), reduced to `mobile:px-4` (1rem). Apply this to
-panel headers, content sections and footers at their existing owners; nested
-controls retain their own internal padding. Vertical spacing remains specific
-to each section. Toggle-bearing headers use `px-1.5`: the icon button centres
-then align visually with the 1.5rem content inset, accounting for the button
-hit area. This also preserves the collapsed rail geometry. The mobile inspector
-header has no toggle and retains `mobile:px-4`.
-The desktop navigation heading's existing absolute positioning retains a matching
-1.5rem text inset. No component, state or command ownership changes.
+At the user's request, navigation and project/group/token/ramp inspector content
+uses `px-4` (1rem) at every breakpoint, with no responsive horizontal override.
+Apply this to panel headers, content sections and footers at their existing owners;
+nested controls retain their own internal padding. Vertical spacing remains specific
+to each section. Expanded collapse buttons use an outward `-ml-4.5` / `-mr-4.5`
+offset so their icon centres align with the content inset. Collapsed headers retain
+`px-1.5` and no button offset to preserve rail geometry. The mobile inspector has
+no collapse button. Navigation heading text retains the same 1rem inset through
+its existing absolute positioning and padding. No state or command owners change.
