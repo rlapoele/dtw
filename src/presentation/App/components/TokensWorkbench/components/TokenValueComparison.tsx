@@ -3,6 +3,7 @@ export type Feedback = {
   tab: string;
   applied?: string;
   draft?: string;
+  colorChanged: boolean;
   appliedMessage: string;
   draftMessage: string;
 };
@@ -13,7 +14,7 @@ export function TokenValueComparison({ feedback }: { feedback: Feedback }) {
       aria-label="Current and new color context"
     >
       {(
-        ["applied", ...(feedback.tab === "resolved" ? [] : ["draft"])] as (
+        ["applied", ...(feedback.tab === "resolved" || !feedback.colorChanged ? [] : ["draft"])] as (
           | "applied"
           | "draft"
         )[]
@@ -22,7 +23,7 @@ export function TokenValueComparison({ feedback }: { feedback: Feedback }) {
           key={kind}
           className="text-caption flex flex-col items-center max-w-full min-w-8.5"
         >
-          <span>{kind === "applied" ? "Current" : "New"}</span>
+          <span className="sr-only">{kind === "applied" ? "Current" : "New"}</span>
           {feedback[kind] ? (
             <span
               aria-hidden="true"

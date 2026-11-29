@@ -350,9 +350,9 @@ export function RampWorkbench({
               className="inspector flex min-w-0 flex-col bg-surface"
             >
               <InspectorHeading active={selected === step.id}>
-                <div className="flex flex-wrap items-start gap-3 min-w-0">
-                  <h2 className="wrap-anywhere my-1 text-inspector font-semibold min-w-0 max-w-full">{title} / {step.label}</h2>
-                  <TokenValueComparison feedback={{ tokenId: step.id, tab: inspectionTabs[step.id] ?? "authored", applied: colorPreview(original?.steps.find(s => s.id === step.id)?.value).css, draft: invalid[step.id] ? undefined : colorPreview(step.value).css, appliedMessage: original?.steps.some(s => s.id === step.id) ? "Currently applied color" : "New step; no applied color", draftMessage: invalid[step.id] ? "Complete invalid color input" : "Unapplied ramp color" }} />
+                <div className="flex flex-col items-start gap-3 min-w-0">
+                  <h2 className="wrap-anywhere my-1 text-inspector font-semibold min-w-0 w-full">{title} / {step.label}</h2>
+                  <TokenValueComparison feedback={{ colorChanged: JSON.stringify(step.value) !== JSON.stringify(original?.steps.find(s => s.id === step.id)?.value), tokenId: step.id, tab: inspectionTabs[step.id] ?? "authored", applied: colorPreview(original?.steps.find(s => s.id === step.id)?.value).css, draft: invalid[step.id] ? undefined : colorPreview(step.value).css, appliedMessage: original?.steps.some(s => s.id === step.id) ? "Currently applied color" : "New step; no applied color", draftMessage: invalid[step.id] ? "Complete invalid color input" : "Unapplied ramp color" }} />
                 </div>
               </InspectorHeading>
               <div className="px-4">

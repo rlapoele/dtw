@@ -657,3 +657,14 @@ control occupy a full-width row underneath, followed by the helper text. Long
 paths can wrap naturally without competing with creation buttons for width.
 This supersedes the earlier side-by-side title/action geometry for this toolbar;
 shared WorkspaceHeading and the ramp workspace retain their existing contracts.
+
+## Inspector color comparison — 29 November 2026
+
+At the user's request, token and ramp-step inspector names/paths occupy the full
+content width, with color swatches in a separate row below. Current/New labels
+are visually hidden but retained for assistive technology. The draft swatch is
+shown only when the active color value/reference differs from its baseline;
+description, layer and passive display preferences do not reveal it. Invalid
+changed drafts retain unavailable-preview feedback. Resolved inspection continues
+to show only the applied preview. Draft visibility does not compare rendered CSS
+colors, so distinct authored values are not hidden by preview rounding.

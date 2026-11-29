@@ -140,6 +140,9 @@ export function useTokenEditor({
   const feedback = {
     tokenId: token.id,
     tab,
+    colorChanged: session.mode !== initial.current.mode || (session.mode === "reference"
+      ? session.reference !== initial.current.reference
+      : session.hexInvalid || session.byteInvalid || JSON.stringify(session.literal) !== JSON.stringify(initial.current.literal)),
     applied: applied.css,
     draft: draft.css,
     appliedMessage: applied.message,

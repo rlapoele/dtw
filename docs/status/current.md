@@ -10,6 +10,17 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
+## Inspector color comparison refined — 29 November 2026
+
+The [comparison layout](../project/presentation-conventions.md#inspector-color-comparison--29-november-2026)
+now gives token/ramp-step names full width and places swatches underneath, without
+visible Current/New labels. Only changed active color drafts reveal the new swatch.
+Presentation typecheck, 19 focused comparison/session tests and whitespace checks
+passed. Live desktop inspection confirmed the unchanged token has one swatch below
+its name. Changed drafts and ramp variants were not browser-replayed; existing user
+input was left intact. Implementing-agent review only; human acceptance pending.
+Suggested commit: `fix: refine inspector color comparison layout and visibility`.
+
 ## Workspace title given full width — 29 November 2026
 
 The user requested placing creation buttons alongside the Tokens eyebrow so the

@@ -84,8 +84,8 @@ export function TokenEditorContent({
       hidden={readUnavailable}
     >
       <InspectorHeading>
-        <div className="flex flex-wrap items-start gap-3 min-w-0">
-          <h2 className="wrap-anywhere my-1 text-inspector font-semibold min-w-0 max-w-full">{tokenLabels.get(token.id) ?? (token.localName || "(unnamed original token)")}</h2>
+        <div className="flex flex-col items-start gap-3 min-w-0">
+          <h2 className="wrap-anywhere my-1 text-inspector font-semibold min-w-0 w-full">{tokenLabels.get(token.id) ?? (token.localName || "(unnamed original token)")}</h2>
           {editable && !targetUnavailable && <TokenValueComparison feedback={editor.feedback} />}
         </div>
       </InspectorHeading>
