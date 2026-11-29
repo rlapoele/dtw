@@ -310,6 +310,11 @@ no acceptance criterion is claimed implemented by prototype or Stage A evidence.
   and session input is discarded, not rolled back. If proof is unavailable, keep Stay/
   check reachable with explicit not-ready feedback. Leaving/reload never replays the
   attempt; reopening reads latest retained state without a fabricated command verdict.
+**Navigation amendment — 29 November 2026:** The user moved inventory access
+  exclusively behind Project diagnostics, removing the Library entry. See
+  [current placement](../project/presentation-conventions.md#diagnostic-inventory-access--29-november-2026).
+  The historical AC-24 placement below is superseded; its data guarantees remain.
+
 - **AC-24 — Identity-safe all-content inspection:** All content is a quiet secondary
   entry below All tokens and reachable from namespace diagnostics. Show every admitted
   group/token independently of ancestry, including empty/unreachable/cyclic groups.

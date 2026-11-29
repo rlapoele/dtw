@@ -56,11 +56,11 @@ export function SelectionInspector({
                 requestSource={() => requestSource(selection.id)}
               />
             ) : (
-              <div className="empty px-5 py-17.5 text-center text-muted-foreground">
+              <div className="empty flex min-h-full flex-col justify-center p-5 text-center text-muted-foreground">
                 <h2 className="text-foreground text-base/normal">
                   {selection ? "Preparing inspection…" : "Nothing selected"}
                 </h2>
-                <p className="text-xs/normal mt-2 mb-5">
+                <p className="text-xs/normal mt-2">
                   Select a token or group to inspect it.
                 </p>
               </div>

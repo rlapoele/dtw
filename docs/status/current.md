@@ -1,6 +1,6 @@
 # Current Project Status
 
-> Last updated: 27 November 2026
+> Last updated: 29 November 2026
 >
 > Phase: Increment 024 implemented and independently reviewed; bounded follow-up complete, human acceptance pending. Increment 023 implemented and independently reviewed; user acceptance pending. Increment 022 completed, independently reviewed and user-accepted; verification limits retained. Increment 021 implemented and independently reviewed; user acceptance pending. Increment 020 completed, independently reviewed and user-accepted; verification limits retained. Increment 019 completed, independently reviewed and user-accepted; verification limits retained. Increment 018 implemented and independently reviewed; runtime acceptance gaps remain. Increment 017 implemented and independently reviewed; user acceptance pending. Increment 016 completed, independently reviewed and user-accepted; verification limits retained.
 > Increment 015 completed, independently reviewed and user-accepted; Increment 014
@@ -9,6 +9,21 @@
 >
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
+
+## Inventory moved behind diagnostics — 29 November 2026
+
+The user requested removing All content from main navigation. The shared pane/drawer
+navigation entry and unused callback are removed; **Project diagnostics → Inspect
+all content** remains available even with no reported issues. The
+[placement amendment](../project/presentation-conventions.md#diagnostic-inventory-access--29-november-2026)
+supersedes the earlier navigation requirements without changing inventory behavior.
+Presentation typecheck and 11 focused tests passed. Live browser verification
+confirmed the absent navigation item and opening the complete 2-group/13-token
+inventory through diagnostics. Shared drawer wiring was source-reviewed, not
+browser-replayed. Implementing-agent review only; no broader qualification reopened.
+The preceding empty-inspector centering change remains intact. Human visual acceptance
+is pending; staging, committing and pushing remain user-owned.
+Suggested commit: `fix: move content inventory behind project diagnostics`.
 
 ## Ramp inspector container aligned — 27 November 2026
 

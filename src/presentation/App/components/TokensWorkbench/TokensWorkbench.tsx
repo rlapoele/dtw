@@ -268,14 +268,6 @@ export function TokensWorkbench({
         }
       }}
       onCreateGroup={() => open("group")}
-      onAllContent={() => {
-        if (!busy) {
-          if(activeRamp){request(()=>{setView({kind:"all-content"});setDirty(false);});}else setView({ kind: "all-content" });
-          if (compact) back(false);
-          navigationReturn.current = "workspace";
-          setNavigationOpen(false);
-        }
-      }}
     />
   );
   const recovery = (

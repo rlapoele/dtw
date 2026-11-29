@@ -15,6 +15,8 @@ Excluded: new authoring semantics or type editors, persistence/schema/worker cha
 
 ## Acceptance criteria
 
+**Navigation amendment — 29 November 2026:** [Diagnostic inventory access](../project/presentation-conventions.md#diagnostic-inventory-access--29-november-2026) supersedes the All content Library placement in AC-1 below.
+
 - AC-1: Library retains All tokens and existing functional All content. Groups retains existing cross-type namespace browsing and creation entry points. Tokens shows only populated types, using the same type icons as list rows, then populated Primitive, Semantic, Component and Unspecified layers in existing domain order.
 - AC-2: Each layer lists populated direct namespace locations as full path leaves, with Project root for directly owned root tokens. A namespace leaf scopes that type/layer to its namespace subtree. Navigation counts describe those scopes over the whole current project, independent of selected scope/search. Ancestor and descendant leaves can therefore overlap; their counts need not sum to the layer count. Empty types/layers/locations are omitted; an empty project remains usable through Library/creation.
 - AC-3: Type labels/counts select all tokens of that type; layer labels/counts further restrict layer; path labels/counts further restrict namespace ancestry. Scope identity uses type/layer values and stable group IDs (or an explicit root discriminator), never parsed display paths. Equal names, renames and moved groups must not cause another group's tokens to be selected. Search retains existing matching behavior within the selected scope.

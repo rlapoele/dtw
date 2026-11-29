@@ -624,3 +624,15 @@ through shared Button context utilities (and the native toast dismissal control)
 Notification borders and radii belong to `.notification`; toast rules own their
 specific padding/grid geometry. Collapsed toggle border and position belong to
 conditional consumer utilities, preventing component-layer specificity conflicts.
+
+## Diagnostic inventory access — 29 November 2026
+
+At the user's request, All content is no longer a Library navigation item in
+either the desktop pane or compact drawer. Project diagnostics retains its
+**Inspect all content** action, including when no diagnostics are reported.
+The inventory still exposes every group/token independently of ancestry and
+retains identity-based inspection. All tokens and group/type navigation remain
+the everyday browsing entry points. The inventory title remains All content.
+
+This supersedes the navigation placement in Increment 007 AC-24 and Increment
+018 AC-1; their inventory reachability and data guarantees remain unchanged.

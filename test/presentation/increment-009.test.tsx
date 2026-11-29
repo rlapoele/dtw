@@ -10,11 +10,11 @@ import { membershipBlocks } from '@presentation/App/components/TokensWorkbench/c
 import { readBackupFile } from '@hosts/browser/backup-file';
 const snapshot=admitSnapshot({project:{id:'p',name:'Legacy'},groups:[{id:'g',projectId:'p',localName:'foundation',parentGroupId:null},{id:'conflicting-group',projectId:'p',localName:'BRAND Blue',parentGroupId:'g'}],tokens:[{id:'token-a-full-identity',projectId:'p',localName:'Brand\u00A0Blue',parentGroupId:'g',authoring:{regeneration:'allowed'}},{id:'token-b-full-identity',projectId:'p',localName:'Brand\u00A0Blue',parentGroupId:'g',authoring:{regeneration:'allowed'}},{id:'orphan-full-identity',projectId:'p',localName:'Orphan\u200DBlue',parentGroupId:'missing-parent',authoring:{regeneration:'allowed'}}]});
 const context=projectContext(snapshot);
-it('derives one active navigation and root creation from All content',()=>{
+it('keeps diagnostic inventory out of navigation and preserves root creation',()=>{
  const view={kind:'all-content'} as const;
- const html=renderToStaticMarkup(createElement(NavigationContent,{rows:[],collapsed:new Set<string>(),onToggle(){},project:context,view,unavailable:false,onSelect(){},onCreateGroup(){},onAllContent(){}}));
- expect((html.match(/aria-current="true"/g)??[])).toHaveLength(1);
- expect(html).toMatch(/aria-current="true"[^>]*>All content/);
+ const html=renderToStaticMarkup(createElement(NavigationContent,{rows:[],collapsed:new Set<string>(),onToggle(){},project:context,view,unavailable:false,onSelect(){},onCreateGroup(){}}));
+ expect((html.match(/aria-current="true"/g)??[])).toHaveLength(0);
+ expect(html).not.toContain('All content');
  expect(creationParent(view)).toBe(null);expect(creationParent({kind:'group',id:'g'})).toBe('g');
 });
 it('previews preparation without altering raw input and identifies cross-kind collisions',()=>{

@@ -13,7 +13,6 @@ export function NavigationContent({
   unavailable,
   onSelect,
   onCreateGroup,
-  onAllContent,
 }: {
   rows: readonly import("@application/retention/projections").DisplayRow[];
   collapsed: ReadonlySet<string>;
@@ -23,7 +22,6 @@ export function NavigationContent({
   unavailable: boolean;
   onSelect: (view: TokenBrowseView) => void;
   onCreateGroup: () => void;
-  onAllContent?: () => void;
 }) {
   const branches = useMemo(() => tokenNavigation(rows, project), [rows, project]);
   const details = project
@@ -53,17 +51,6 @@ export function NavigationContent({
           {project?.tokens.length ?? 0}
         </span>
       </Button>
-      {onAllContent && (
-        <Button
-          variant="navigation"
-          size="navigation"
-          className={`nav-item w-full ${view.kind === "all-content" ? "active" : "text-muted-foreground"}`}
-          aria-current={view.kind === "all-content" ? "true" : undefined}
-          onClick={onAllContent}
-        >
-          All content
-        </Button>
-      )}
       <div className="nav-label uppercase text-muted-foreground font-semibold px-3 pb-2.5 mt-6">Tokens</div>
       {branches.map(branch => <TypeBranch key={branch.scope.type} branch={branch} depth={0} view={view} collapsed={collapsed} onToggle={onToggle} onSelect={onSelect} />)}
       <div className="nav-label uppercase text-muted-foreground font-semibold px-3 pb-2.5 mt-6">Groups</div>
