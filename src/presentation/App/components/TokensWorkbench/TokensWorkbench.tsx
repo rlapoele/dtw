@@ -7,7 +7,7 @@ import { useHistoryInteraction } from "@presentation/App/components/TokensWorkbe
 import { TokensStatusBar } from "@presentation/App/components/TokensWorkbench/components/TokensStatusBar/TokensStatusBar";
 import { TokenNavigationPane, TokenNavigationDrawer } from "@presentation/App/components/TokensWorkbench/components/TokenNavigation/TokenNavigation";
 import { useProjectLifecycle } from "@presentation/App/components/TokensWorkbench/hooks/useProjectLifecycle";
-import { creationParent } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
+import { creationParent, unrestrictedFilters, type TokenFilters } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
 import type { TokenBrowseView } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
 import { RetentionRecovery } from "@presentation/App/components/TokensWorkbench/components/RetentionRecovery";
 import { TokenWorkspace } from "@presentation/App/components/TokensWorkbench/components/TokenWorkspace/TokenWorkspace";
@@ -59,6 +59,9 @@ export function TokensWorkbench({
   const rampApply=useRef<(()=>Promise<boolean>)|null>(null);
   const [collapsedNavigation, setCollapsedNavigation] = useState<Set<string>>(() => new Set());
   const [query, setQuery] = useState("");
+  const [filters, setFilters] = useState<TokenFilters>(unrestrictedFilters);
+  const [rampMode, setRampMode] = useState<string | null>(null);
+  function clearFilters() { setQuery(""); setFilters(unrestrictedFilters); }
   const [error, setError] = useState(""),
     [notice, setNotice] = useState("");
   const [dirty, setDirty] = useState(false),
@@ -91,7 +94,7 @@ export function TokensWorkbench({
     reading,
     current,
   } = useProjectReadback(host, initial, selection);
-  const activeRamp=view.kind==="group"&&context?.groups.some(g=>g.authored.id===view.id&&g.authored.colorRamp)?view.id:null;
+  const activeRamp=rampMode === (view.kind === "group" ? view.id : null) && view.kind==="group"&&context?.groups.some(g=>g.authored.id===view.id&&g.authored.colorRamp)?view.id:null;
   const [lifecycleBlocked, setLifecycleBlocked] = useState(false);
   const {
     busy,
@@ -148,7 +151,8 @@ export function TokensWorkbench({
       authoringReturn.current = null;
       if (kind === "token") {
         setView({ kind: "all-tokens" });
-        setQuery("");
+        clearFilters();
+        setRampMode(null);
         setSelection({ kind: "token", id });
         select({ kind: "token", id });
         showInspector();
@@ -213,16 +217,16 @@ export function TokensWorkbench({
     context, selection, setSelection, view, setView,
   });
   useEffect(() => {
-    if (context && complete && view.kind === "type" && view.location?.kind === "group" && !context.groups.some(g => g.authored.id === group)) {
-      setView(currentView => currentView.kind === "type" && currentView.location?.kind === "group" && !context.groups.some(g => g.authored.id === creationParent(currentView)) ? {...currentView, location: undefined} : currentView);
+    if (context && complete && !readFailure && view.kind === "group" && !context.groups.some(g => g.authored.id === view.id)) {
+      setView({kind: "all-tokens"});
+      setRampMode(null);
+      setNotice("Previous group location is unavailable. Showing All tokens with filters retained.");
     }
-  }, [context, complete, view, group]);
-  const visible = useMemo(
-    () => tokenListRows(rows, context, view, query),
-    [rows, context, view, query],
-  );
+  }, [context, complete, readFailure, view]);
+  const locationRows = useMemo(() => tokenListRows(rows, context, view, ""), [rows, context, view]);
+  const visible = useMemo(() => tokenListRows(rows, context, view, query, filters), [rows, context, view, query, filters]);
   const groupLabels = useMemo(
-    () => identityLabels(context?.groups ?? [], ["Project root", "All tokens"]),
+    () => identityLabels(context?.groups ?? [], ["Project root", "All tokens", "Ungrouped"]),
     [context],
   );
   function openRamp(groupId: string) {
@@ -230,6 +234,7 @@ export function TokensWorkbench({
     const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     request(() => {
       setView({ kind: "group", id: groupId });
+      setRampMode(groupId);
       setDirty(false);
       setInspectorExpanded(true);
       back(false);
@@ -253,7 +258,8 @@ export function TokensWorkbench({
     });
   const navigation = (
     <NavigationContent
-      rows={complete ? rows : []}
+      complete={complete && !readFailure}
+      rows={rows}
       collapsed={collapsedNavigation}
       onToggle={key => setCollapsedNavigation(previous => { const next = new Set(previous); if (next.has(key)) next.delete(key); else next.add(key); return next; })}
       project={context}
@@ -261,7 +267,7 @@ export function TokensWorkbench({
       unavailable={blocked}
       onSelect={(next) => {
         if (!busy) {
-          if(activeRamp){request(()=>{setView(next);setDirty(false);});}else setView(next);
+          if(activeRamp){request(()=>{setView(next);setRampMode(null);setDirty(false);});}else setView(next);
           if (compact) back(false);
           navigationReturn.current = "workspace";
           setNavigationOpen(false);
@@ -370,6 +376,10 @@ export function TokensWorkbench({
           groupLabels={groupLabels}
           blocked={blocked}
           query={query}
+          filters={filters}
+          onFilters={setFilters}
+          onClear={clearFilters}
+          locationCount={locationRows.length}
           complete={complete}
           readFailure={readFailure}
           rows={rows}
@@ -385,7 +395,7 @@ export function TokensWorkbench({
           onOpenRamp={openRamp}
           onReveal={() => {
             setView({ kind: "all-tokens" });
-            setQuery("");
+            clearFilters();
             requestAnimationFrame(() =>
               panel.current
                 ?.querySelector<HTMLElement>('[aria-pressed="true"]')

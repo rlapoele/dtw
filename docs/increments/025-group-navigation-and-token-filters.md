@@ -1,8 +1,8 @@
 # Increment 025: Group navigation and token filters
 
-- Contract status: **Draft**.
-- Delivery status: **Not started**.
-- Agreement: on 29 November 2026 the user approved the amended group-navigation V1 for analyst review and requested an implementation contract. Final agreement to the resulting contract/design and implementation authorization remain pending.
+- Contract status: **Agreed — 29 November 2026**.
+- Delivery status: **Implemented and independently reviewed; human acceptance pending**.
+- Agreement: on 29 November 2026 the user approved the amended group-navigation V1 for analyst review and requested an implementation contract. The user agreed the resulting contract/design and explicitly authorized implementation on 29 November 2026: “I agree with the contract. Please proceed with the implementation.”
 - References: [vision](../project/vision.md), [product concept](../project/product-concept.md), [principles](../project/principles.md), [model](../design-tokens/conceptual-model.md), [glossary](../design-tokens/glossary.md), [architecture](../project/architecture.md), [presentation conventions](../project/presentation-conventions.md), [open questions](../planning/open-questions.md), [workflow](../workflow/agent-roles.md).
 - Prior behavior: [017 token list](017-token-list-properties-and-ordering.md), [018 navigation](018-hierarchical-token-navigation.md), and subsequent amendments in [current status](../status/current.md). Earlier acceptance and qualification gaps remain unchanged.
 
@@ -28,7 +28,7 @@ Excluded:
 
 ## Acceptance criteria
 
-All criteria below are proposed contract requirements, not implementation claims.
+All criteria below are agreed contract requirements, not implementation claims.
 
 - **AC-1 — Namespace navigation:** All tokens includes every project token, including tokens with invalid/unavailable ancestry. Ungrouped includes only tokens whose authored parent identity is null; missing-parent tokens must not be relabeled Ungrouped. Valid same-project groups form their actual nested parent-child hierarchy by stable identity. Group scope includes direct members and descendants. Empty groups remain selectable. Type, layer and search neither hide groups nor invent path segments. Tokens themselves appear in the central list, not as tree leaves.
 - **AC-2 — Safe identity and recovery:** traversal terminates for missing parents, cycles and cross-project ancestry; none is silently attached to root or guessed from matching path text. Duplicate names/paths and names colliding with All tokens or Ungrouped remain identity-disambiguated. Existing identity/path diagnostics survive. Groups that cannot be placed in a valid tree remain inspectable through Project diagnostics → Inspect all content; all-content remains an ancestry-independent inventory, including when diagnostics are empty. Do not reintroduce an everyday All content sidebar item. If an active location disappears on complete readback/history, reconcile to All tokens with current filters retained and truthful selection-unavailable feedback; do not substitute a same-named identity. Loading/failed/incomplete readback must not masquerade as authoritative zero membership.
@@ -103,3 +103,73 @@ Follow-up artifact identity (bounded source consistency check, not final design 
 4. Append completion evidence here and update the status handoff. Staging, committing and pushing remain user-owned.
 
 Suggested planning commit: `docs: define group navigation and token filter contract`.
+
+
+## Implementation authorization — 29 November 2026
+
+The user agreed this contract and authorized implementation, including the amended
+V1 design and D-1/D-2/color-display decisions. Earlier pending-agreement statements
+above describe preparation history and are superseded by this authorization.
+Implementation baseline: `786722e1f9a390fdb357e2fc929964ee4ac12c67`, clean working tree.
+The contract controls production adaptation where the illustrative prototype differs.
+
+Verification accounting before implementation: retain the 30-minute aggregate
+ceiling and two harness-repair cycles. Analyst source review used approximately
+10 minutes; prior designer/coordinator verification is estimated at 5 minutes
+(exact history unavailable). Approximately 15 minutes remain: developer 8,
+independent reviewer 5, coordinator/recheck reserve 2. No earlier stopped campaign
+is reopened. Ordinary implementation time is separate from verification effort.
+
+
+## Completion evidence — 29 November 2026
+
+Implemented against baseline `786722e1f9a390fdb357e2fc929964ee4ac12c67`.
+Group-first navigation replaces the type/layer tree, with independent catalogue
+filters, identity-safe subtree counts/type summaries, empty groups and Ungrouped.
+The list shows full paths, responsive type/layer metadata, and exact-alpha-aware
+HEX previews. Explicit Edit ramp preserves existing departure guards; selection,
+creation, diagnostics and history remain coordinated by existing owners.
+
+### Verification and review
+
+- Developer: all typecheck scopes and 28 focused presentation tests passed. Build
+  passed before the final accessible-select-label/component extraction; subsequent
+  typecheck covered those changes. Compact-label correction passed its affected
+  rendering file (8 tests). No final build rerun was performed.
+- Isolated Chrome: real project/token creation, Boolean no-match filtering,
+  selected-token reveal/filter reset, and 390px viewport overflow check passed.
+  The screenshot shows the edited Lightness value 0.2 after filter/reveal. The
+  harness's draft assertions are conditional, so this is evidence of the observed
+  path, not unconditional automated draft-retention coverage.
+- Evidence: [browser script](../../output/increment-025/browser-check.mjs),
+  [wide capture](../../output/increment-025/dtw025-wide.png),
+  [narrow capture](../../output/increment-025/dtw025-narrow.png). Captures precede
+  the compact-label correction. The script uses a local installed browser/runtime
+  path and is recorded evidence, not a portable CI test.
+- Independent reviewer checked the stable tracked implementation diff (SHA-256
+  `eb26113a2c6ec7e662ebb59e69fa389fd0cf891a9695a0d674c17eaba1b39626`)
+  and new GroupBranch/ContainedTypes files. Source review supported identity/filter
+  behavior, guard ownership, aliases/HEX, creation defaults, and affected-tree
+  placement; TypeBranch has no remaining production consumers.
+- One P2 finding: compact rows lacked explicit Type/Layer labels. Developer added
+  wrapping labels and focused assertions; independent source recheck resolved P2.
+  No other demonstrated defect was found in the bounded review.
+
+### Limits and handoff
+
+Mixed/nested group interaction, navigation keyboard behavior, ramp departure
+prompts, history/readback recovery, long-path wrapping and four-column runtime
+rendering were not browser-exercised. Pure/source checks do not substitute for
+those runtime checks. The wide capture remains below the four-column content-width
+threshold. Broader accessibility/other-engine/retention/numerical campaigns remain
+excluded and earlier acceptance gaps are unchanged. No authored user project was
+modified for verification.
+
+Accounting: prior preparation estimated 15 minutes; developer 7.5 minutes plus
+0.5-minute correction check; reviewer 5 minutes; coordinator artifact inspection
+approximately 0.5 minute. Two harness locator-repair cycles are consumed. Independent correction recheck used approximately 0.25 minute; final documentation
+check approximately 0.25 minute: total estimated 29 minutes. Verification is
+stopped after the focused checks; no further browser campaign is started. Human acceptance is pending.
+Staging, committing and pushing remain user-owned.
+
+Suggested implementation commit: `feat: browse namespace groups with independent token filters`.

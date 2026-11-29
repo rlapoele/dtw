@@ -37,7 +37,6 @@ export function useHistoryInteraction({history, traverse, blocked, unknown, reta
     const invoked = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     historyReturn.current = invoked;
     setHistoryIntent({direction, label: step.label});
-    previousGroups.current = context?.groups.map(g => g.authored) ?? [];
     request(() => {
       setHistoryIntent(undefined);
       if (current.current.revision !== baseline.revision || current.current.incarnation !== baseline.incarnation) {
@@ -84,16 +83,10 @@ export function useHistoryInteraction({history, traverse, blocked, unknown, reta
     outcomeMessage.current = "";
     const scopedGroup = creationParent(view);
     if (scopedGroup !== null && !context.groups.some(g => g.authored.id === scopedGroup)) {
-      // Follow the previous scope's authored parent chain, never a matching name.
-      let parent = previousGroups.current.find(g => g.id === scopedGroup)?.parentGroupId ?? null;
-      const seen = new Set<string>();
-      while (parent && !context.groups.some(g => g.authored.id === parent) && !seen.has(parent)) {
-        seen.add(parent); parent = previousGroups.current.find(g => g.id === parent)?.parentGroupId ?? null;
-      }
-      setView(view.kind === "type" ? {...view, location: parent ? {kind: "group", id: parent} : undefined} : parent ? {kind: "group", id: parent} : {kind: "all-tokens"});
+      setView({kind: "all-tokens"});
+      setNotice("Previous group location is unavailable. Showing All tokens with filters retained.");
     }
   }, [historyRefresh, context]);
-  const previousGroups = useRef(context?.groups.map(g => g.authored) ?? []);
 
   useEffect(() => {
     const target = pendingFocus.current;

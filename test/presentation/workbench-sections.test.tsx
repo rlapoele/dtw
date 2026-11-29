@@ -7,7 +7,7 @@ import { TokensStatusBar } from "@presentation/App/components/TokensWorkbench/co
 function toolbar(view: ComponentProps<typeof WorkspaceToolbar>["view"], blocked = false) {
   return renderToStaticMarkup(createElement(WorkspaceToolbar, {
     view, blocked, query: "Preserved query", groupLabels: new Map([["g", "Brand / blue"]]),
-    onQuery() {}, onCreateToken() {}, onCreateGroup() {}, onRenameGroup() {},
+    filters: {type: "all", layer: "all"}, onFilters() {}, onClear() {}, onQuery() {}, onCreateToken() {}, onCreateGroup() {}, onRenameGroup() {},
   }));
 }
 
@@ -48,18 +48,12 @@ it("keeps compact retention status precedence, draft state and independent-backu
   expect(status()).not.toContain('disabled=""');
 });
 
-it("separates namespace headings from type and layer filters", () => {
-  const heading = (html: string) => html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1];
-  const root = toolbar({kind: "type", type: "color", layer: "Unspecified", location: {kind: "root"}});
-  expect(heading(root)).toBe("Project root");
-  expect(root).toContain("Type: Colors · Layer: Unspecified");
-  const group = toolbar({kind: "type", type: "color", layer: "primitive", location: {kind: "group", id: "g"}});
-  expect(heading(group)).toBe("Brand / blue");
-  expect(group).toContain("Type: Colors · Layer: Primitive");
-  expect(group).not.toContain("Rename group");
-  expect(heading(toolbar({kind: "type", type: "color", layer: "primitive"}))).toBe("All tokens");
-  const type = toolbar({kind: "type", type: "color"});
-  expect(heading(type)).toBe("All tokens");
-  expect(type).toContain("Type: Colors · Layer: All layers");
-  expect(heading(toolbar({kind: "type", type: "color", location: {kind: "group", id: "missing"}}))).toBe("Missing group");
+it("offers the entire type catalogue and independent layer filters", () => {
+  const root = toolbar({kind: "ungrouped"});
+  expect(root).toContain("Ungrouped");
+  for (const value of ["color", "boolean", "fontFamily", "cubicBezier", "transition", "Unassigned", "Unspecified"]) expect(root).toContain(`value="${value}"`);
+  expect(root).toContain("Layer not set");
+  expect(root).toContain("Clear filters and search");
+  const group = toolbar({kind: "group", id: "g"});
+  expect(group).toContain("Rename group");
 });

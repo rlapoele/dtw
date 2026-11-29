@@ -2,7 +2,7 @@
 
 > Last updated: 29 November 2026
 >
-> Phase: Increment 025 draft contract prepared; final agreement and implementation authorization pending. Increment 024 implemented and independently reviewed; bounded follow-up complete, human acceptance pending. Increment 023 implemented and independently reviewed; user acceptance pending. Increment 022 completed, independently reviewed and user-accepted; verification limits retained. Increment 021 implemented and independently reviewed; user acceptance pending. Increment 020 completed, independently reviewed and user-accepted; verification limits retained. Increment 019 completed, independently reviewed and user-accepted; verification limits retained. Increment 018 implemented and independently reviewed; runtime acceptance gaps remain. Increment 017 implemented and independently reviewed; user acceptance pending. Increment 016 completed, independently reviewed and user-accepted; verification limits retained.
+> Phase: Increment 025 implemented and independently reviewed; human acceptance pending. Increment 024 implemented and independently reviewed; bounded follow-up complete, human acceptance pending. Increment 023 implemented and independently reviewed; user acceptance pending. Increment 022 completed, independently reviewed and user-accepted; verification limits retained. Increment 021 implemented and independently reviewed; user acceptance pending. Increment 020 completed, independently reviewed and user-accepted; verification limits retained. Increment 019 completed, independently reviewed and user-accepted; verification limits retained. Increment 018 implemented and independently reviewed; runtime acceptance gaps remain. Increment 017 implemented and independently reviewed; user acceptance pending. Increment 016 completed, independently reviewed and user-accepted; verification limits retained.
 > Increment 015 completed, independently reviewed and user-accepted; Increment 014
 > completed and user-accepted. Earlier qualification limits retained. Increment 013 implemented/reviewed;
 > earlier acceptance gaps preserved
@@ -10,10 +10,10 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
-## Group-first navigation contract prepared — 29 November 2026
+## Group-first navigation implementation authorized — 29 November 2026
 
 The user approved the [V1 proposal](../../prototypes/group-navigation-v1/DESIGN-V1.md)
-for analyst review. A separate analyst prepared the draft
+for analyst review. A separate analyst prepared the
 [Increment 025 contract](../increments/025-group-navigation-and-token-filters.md).
 It covers the namespace group tree, independent type/layer filters, full token
 paths, Name → Value → Type → Layer columns and distinct Heroicons Outline icons.
@@ -30,10 +30,18 @@ alongside the token list. Its compact layout is illustrative; the contract recor
 the agreed metadata adaptation.
 
 Review was bounded source/requirements review, not production qualification.
-No production implementation has started. Next: final user review/agreement to the
-contract and amended design, then explicit implementation authorization. Earlier
-verification limits and acceptance gaps remain unchanged.
-Suggested commit: `docs: define group navigation and token filter contract`.
+The user agreed the contract and amended design and authorized implementation.
+Group navigation/filtering, explicit ramp entry, responsive list metadata and
+HEX previews are implemented. Typecheck, 28 focused tests and build passed (build
+predates final small presentation edits). Independent source review found one
+compact-label mismatch; it was fixed and all 8 affected rendering tests passed.
+Independent source recheck resolved the finding.
+
+Isolated Chrome exercised creation, filtering/reveal with a visible retained draft,
+and 390px overflow. Mixed-group/ramp/history interactions and four-column runtime
+rendering remain untested in the browser; earlier verification limits remain.
+See the contract completion evidence for details and accounting. Next: user visual acceptance. Staging/committing/pushing remain
+user-owned. Suggested commit: `feat: browse namespace groups with independent token filters`.
 
 ## Namespace headings separated from filters — 29 November 2026
 

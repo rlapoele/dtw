@@ -1,6 +1,6 @@
 import { WorkspaceToolbar } from "@presentation/App/components/TokensWorkbench/components/TokenWorkspace/components/WorkspaceToolbar/WorkspaceToolbar";
 import { creationParent } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
-import type { TokenBrowseView } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
+import type { TokenBrowseView, TokenFilters } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
 import { Button } from "@presentation/ui/button";
 import { NamespaceInventory } from "@presentation/App/components/TokensWorkbench/components/TokenWorkspace/components/NamespaceInventory/NamespaceInventory";
 import { TokenTable } from "@presentation/App/components/TokensWorkbench/components/TokenWorkspace/components/TokenTable/TokenTable";
@@ -16,7 +16,7 @@ export function TokenWorkspace({
   view,
   groupLabels,
   blocked,
-  query,
+  query, filters, onFilters, onClear, locationCount,
   complete,
   readFailure,
   rows,
@@ -41,6 +41,10 @@ export function TokenWorkspace({
   groupLabels: Map<string, string>;
   blocked: boolean;
   query: string;
+  filters: TokenFilters;
+  onFilters(filters: TokenFilters): void;
+  onClear(): void;
+  locationCount: number;
   complete: boolean;
   readFailure: string;
   rows: DisplayRow[];
@@ -72,6 +76,10 @@ export function TokenWorkspace({
         groupLabels={groupLabels}
         blocked={blocked}
         query={query}
+        filters={filters}
+        onFilters={onFilters}
+        onClear={onClear}
+        onEditRamp={view.kind === "group" && context?.groups.some(g => g.authored.id === view.id && g.authored.colorRamp) ? () => onOpenRamp(view.id) : undefined}
         onQuery={onQuery}
         onCreateToken={onCreateToken}
         onCreateGroup={onCreateGroup}
@@ -95,7 +103,7 @@ export function TokenWorkspace({
             </Button>
           </section>
         )}
-      {context &&
+      {context && complete && !readFailure &&
         (allContent ? (
           <NamespaceInventory
             key={JSON.stringify([header.project.id, header.revision])}
@@ -105,6 +113,7 @@ export function TokenWorkspace({
           />
         ) : (
           <>
+            <p className="text-caption text-muted-foreground mb-3" role="status">{visible.length} of {locationCount} tokens in this location</p>
             <TokenTable
               context={context}
               onOpenRamp={onOpenRamp}
@@ -117,8 +126,11 @@ export function TokenWorkspace({
               rows={visible}
               selected={selection?.kind === "token" ? selection.id : null}
               query={query}
+              noMatches={locationCount > 0 && visible.length === 0}
+              creationBlocked={blocked}
+
               onSelect={(id) => choose("token", id)}
-              onEmptyAction={() => (query ? onQuery("") : onCreateToken())}
+              onEmptyAction={() => (locationCount > 0 ? onClear() : onCreateToken())}
             />
           </>
         ))}

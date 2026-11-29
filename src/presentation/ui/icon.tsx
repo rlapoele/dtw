@@ -1,6 +1,8 @@
 import type { ComponentProps } from "react";
 import {
   SwatchIcon,
+  CheckCircleIcon, PercentBadgeIcon, ArrowTrendingUpIcon, ChatBubbleBottomCenterTextIcon,
+  PaintBrushIcon, BoldIcon, AdjustmentsVerticalIcon, Bars3BottomLeftIcon, StopIcon, ArrowsRightLeftIcon,
   ArrowsPointingOutIcon,
   ClockIcon,
   LinkIcon,
@@ -28,6 +30,9 @@ import { cn } from "@presentation/lib/cn";
 
 const icons = {
   swatch: SwatchIcon,
+  "check-circle": CheckCircleIcon, percent: PercentBadgeIcon, angle: ArrowTrendingUpIcon,
+  string: ChatBubbleBottomCenterTextIcon, font: PaintBrushIcon, bold: BoldIcon,
+  curve: AdjustmentsVerticalIcon, gradient: Bars3BottomLeftIcon, border: StopIcon, transition: ArrowsRightLeftIcon,
   dimension: ArrowsPointingOutIcon,
   clock: ClockIcon,
   link: LinkIcon,

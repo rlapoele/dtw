@@ -114,7 +114,7 @@ describe("human identity labels in current consumers and the legacy TokenList fi
     expect(html).toContain("same / unique");
     const nav = renderToStaticMarkup(
       createElement(NavigationContent, {
-        rows: [], collapsed: new Set<string>(), onToggle() {},
+        complete: true, rows: [], collapsed: new Set<string>(), onToggle() {},
         project,
         view: { kind: "group", id: "shared-prefix-group-b" },
         unavailable: false,
@@ -124,7 +124,7 @@ describe("human identity labels in current consumers and the legacy TokenList fi
     );
     expect(nav).toContain("same · shared-prefix-group-a");
     expect(nav).toContain("same · shared-prefix-group-b");
-    expect(nav).toContain('aria-current="true"');
+    expect(nav).toContain('aria-current="page"');
   });
   it("keeps readable references quiet and defers exact technical JSON until disclosure", () => {
     const app = setup(),

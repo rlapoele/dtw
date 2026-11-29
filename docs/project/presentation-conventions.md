@@ -115,6 +115,21 @@ initial top spacing to its sole production caller so field gaps remain consisten
 Earlier action-placement verification remains historical; current checks and
 remaining limits are recorded in Increment 023.
 
+## Group browsing and list values — 29 November 2026
+
+[Increment 025](../increments/025-group-navigation-and-token-filters.md) establishes
+namespace-group navigation with independent Type/Layer filters. Full token paths
+include local names; type and layer are metadata, never path segments. At useful
+content width the list uses Name → Value → Type → Layer; compact rows retain
+explicitly labeled Type/Layer metadata. Type icons use shared Heroicons Outline.
+Selecting a ramp group browses tokens; Edit ramp is a separate guarded action.
+
+List color previews now use six-digit HEX only for exact alpha 1 and eight-digit
+HEX otherwise, with alpha last. This replaces list coordinate stacks, separate
+alpha and other-color-space disclosures. Authored aliases remain visible and
+resolved previews are identified. Inspector color representations and their
+separate-alpha policy are unchanged.
+
 ## Applied HEX summary — 20 November 2026
 
 At the user's request, Currently applied includes a read-only **HEX (sRGB preview)**

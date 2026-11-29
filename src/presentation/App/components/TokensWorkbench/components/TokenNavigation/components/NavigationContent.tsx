@@ -1,19 +1,21 @@
 import { useMemo } from "react";
-import { tokenNavigation } from "@presentation/App/components/TokensWorkbench/helpers/token-navigation";
-import { TypeBranch } from "@presentation/App/components/TokensWorkbench/components/TokenNavigation/components/TypeBranch";
+import { tokenNavigation, containedTypes } from "@presentation/App/components/TokensWorkbench/helpers/token-navigation";
+import { ContainedTypes } from "@presentation/App/components/TokensWorkbench/components/TokenNavigation/components/ContainedTypes";
+import { GroupBranch } from "@presentation/App/components/TokensWorkbench/components/TokenNavigation/components/GroupBranch";
 import type { TokenBrowseView } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
 import type { ProjectContext } from "@application/retention/projections";
 import { Icon } from "@presentation/ui/icon";
 import { Button } from "@presentation/ui/button";
-import { identityLabels, namespaceEntryDetails } from "@presentation/App/components/TokensWorkbench/helpers/identity-labels";
+
 export function NavigationContent({
-  rows, collapsed, onToggle,
+  rows, collapsed, onToggle, complete,
   project,
   view,
   unavailable,
   onSelect,
   onCreateGroup,
 }: {
+  complete: boolean;
   rows: readonly import("@application/retention/projections").DisplayRow[];
   collapsed: ReadonlySet<string>;
   onToggle: (key: string) => void;
@@ -24,13 +26,6 @@ export function NavigationContent({
   onCreateGroup: () => void;
 }) {
   const branches = useMemo(() => tokenNavigation(rows, project), [rows, project]);
-  const details = project
-    ? namespaceEntryDetails(project)
-    : new Map<string, string>();
-  const labels = identityLabels(project?.groups ?? [], [
-    "Project root",
-    "All tokens",
-  ]);
   return (
     <>
       <div className="nav-label uppercase text-muted-foreground font-semibold px-3 pb-2.5">
@@ -48,40 +43,16 @@ export function NavigationContent({
         <Icon name="grid" className="icon block" />
         All tokens
         <span className="count ml-auto text-muted-foreground font-normal">
-          {project?.tokens.length ?? 0}
+          {complete ? rows.length : "—"}
         </span>
       </Button>
-      <div className="nav-label uppercase text-muted-foreground font-semibold px-3 pb-2.5 mt-6">Tokens</div>
-      {branches.map(branch => <TypeBranch key={branch.scope.type} branch={branch} depth={0} view={view} collapsed={collapsed} onToggle={onToggle} onSelect={onSelect} />)}
+      <Button variant="navigation" size="navigation" className={`nav-item w-full ${view.kind === "ungrouped" ? "active" : ""}`} aria-current={view.kind === "ungrouped" ? "page" : undefined} onClick={() => onSelect({kind: "ungrouped"})}>
+        <Icon name="stack" /><span className="flex-1 text-left">Ungrouped</span>
+        {complete && <ContainedTypes types={containedTypes(rows.filter(row => row.parentGroupId === null))} />}
+        <span>{complete ? rows.filter(row => row.parentGroupId === null).length : "—"}</span>
+      </Button>
       <div className="nav-label uppercase text-muted-foreground font-semibold px-3 pb-2.5 mt-6">Groups</div>
-      <div className="group-tree">
-        {project?.groups.map((g) => (
-          <Button
-            key={g.authored.id}
-            variant="navigation"
-            size="group"
-            className={`nav-item w-full group-item ${view.kind === "group" && view.id === g.authored.id ? "active" : ""}`}
-            aria-current={
-              view.kind === "group" && view.id === g.authored.id
-                ? "true"
-                : undefined
-            }
-            onClick={() => {
-              onSelect({kind: "group", id: g.authored.id});
-            }}
-          >
-            <Icon name="folder" className="icon block" />
-            <span className="group-label whitespace-normal block min-w-0 text-left wrap-anywhere">
-              {labels.get(g.authored.id)}
-              {details.get(JSON.stringify(["group", g.authored.id])) && (
-                <span className="block text-caption">
-                  {details.get(JSON.stringify(["group", g.authored.id]))}
-                </span>
-              )}
-            </span>
-          </Button>
-        ))}
-      </div>
+      <ul className="group-tree">{branches.map(branch => <GroupBranch key={JSON.stringify(branch.scope)} branch={branch} view={view} collapsed={collapsed} onToggle={onToggle} onSelect={onSelect} complete={complete} />)}</ul>
       <Button
         className="nav-item w-full add-group text-muted-foreground mt-4"
         variant="navigation"

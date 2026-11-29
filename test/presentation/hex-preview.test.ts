@@ -20,3 +20,10 @@ describe("derived sRGB HEX preview", () => {
     expect(hexPreview()).toContain("no resolved color");
   });
 });
+
+it("encodes exact nonopaque alpha in list previews, rounding bytes half up", () => {
+  for (const [alpha, suffix] of [["1", ""], ["0", "00"], ["0.5", "80"], ["0.99999999999999999999", "FF"], ["0.1", "1A"], ["0.09999999999999999999", "19"]]) {
+    expect(hexPreview(color("srgb", ["0", "0", "0"], alpha), true)).toBe(`sRGB HEX preview: #000000${suffix}`);
+  }
+  expect(hexPreview({...color("srgb", ["0", "0", "0"]), alpha: "none" as ReturnType<typeof color>["alpha"]}, true)).toContain("missing components or alpha");
+});

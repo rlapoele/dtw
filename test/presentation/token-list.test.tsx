@@ -1,6 +1,6 @@
 import { tokenNavigation } from "@presentation/App/components/TokensWorkbench/helpers/token-navigation";
 import { scopeKey, creationParent } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
-import { TypeBranch } from "@presentation/App/components/TokensWorkbench/components/TokenNavigation/components/TypeBranch";
+import { GroupBranch } from "@presentation/App/components/TokensWorkbench/components/TokenNavigation/components/GroupBranch";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { admitSnapshot, encodeBackup } from "@application/retention/codec";
@@ -45,20 +45,19 @@ describe("production token list properties and contextual ordering", () => {
     for (const id of ["broken", "self", "path"]) expect(rows.find(row => row.id === id)?.preview).toBeUndefined();
     expect(rows.find(row => row.id === "semantic")?.preview).toEqual(color);
   });
-  it("renders full identity, protection, authored summary, collapsed other spaces and a resolved alias stack", () => {
+  it("renders full identity, protection, authored summary, HEX-only color and a resolved alias preview", () => {
     const source = snapshot(), context = projectContext(source), rows = displayRows(source, 0, 100);
     const render = (id: string) => renderToStaticMarkup(<TokenTable context={context} rows={rows.filter(row => row.id === id)} selected={id} query="" onSelect={() => {}} onEmptyAction={() => {}} />);
     const literal = render("c2"), alias = render("semantic");
-    for (const label of ["Type", "Layer", "Value", "Protected from regeneration", "root / 2 / 2", "A description", "#8000FF", "sRGB", "Display P3", "HSL", "OKLAB", "OKLCH"]) expect(literal).toContain(label);
+    for (const label of ["Type", "Layer", "Value", "Protected from regeneration", "root / 2 / 2", "A description", "#8000FF"]) expect(literal).toContain(label);
     expect(literal).toContain('aria-pressed="true"');
-    expect(literal.replace(/<[^>]*>/g, "")).toContain("Alpha 0.5");
-    expect(literal).toContain('class="block text-foreground"');
-    expect(alias).not.toContain('class="block text-foreground"');
+    expect(literal).toContain("#8000FF80");
+    expect(literal.replace(/<[^>]*>/g, "")).toContain("Type: ColorLayer: Primitive");
+    expect(render("unspecified")).toContain("Layer not set");
+    expect(literal).not.toContain("Other color spaces");
+    expect(literal).not.toContain("Alpha");
     expect(alias).toContain("root / 2 / 2");
-    expect(alias).toContain("Resolved · sRGB");
-    expect(literal).not.toContain("Resolved ·");
-    expect(literal).toContain('aria-expanded="false"');
-    expect(literal).toMatch(/id="[^"]+" hidden=""/);
+    expect(alias).toContain("Resolved ·");
     expect(literal).not.toMatch(/<button[^>]*class="token-row/);
     expect(render("broken")).toContain("Color unavailable");
     expect(render("dimension")).toContain("12 px");
@@ -77,48 +76,38 @@ describe("production token list properties and contextual ordering", () => {
 
 });
 
-describe("hierarchical token navigation", () => {
-  it("projects whole-project counts, root scopes and stable overlapping subtree leaves", () => {
+describe("group navigation and independent filters", () => {
+  it("keeps mixed groups, empty groups, valid ancestry and stable overlapping counts", () => {
     const source = snapshot(), context = projectContext(source), rows = displayRows(source, 0, 100);
-    const branches = tokenNavigation(rows, context), colors = branches.find(branch => branch.scope.type === "color")!;
-    expect(colors.count).toBe(12);
-    expect(branches.map(branch => branch.scope.type)).toEqual(["color", "dimension", "duration"]);
-    expect(colors.children!.map(branch => branch.scope.layer)).toEqual(["primitive", "semantic", "component", "Unspecified"]);
-    const root = colors.children!.find(branch => branch.scope.layer === "semantic")!.children!.find(branch => branch.label === "Project root")!;
-    expect(tokenListRows(rows, context, root.scope, "").map(row => row.id)).toEqual(["broken", "path", "self"]);
-    expect(tokenListRows(rows, context, {kind: "type", type: "color", layer: "primitive", location: {kind: "group", id: "root"}}, "").map(row => row.id)).toEqual(["c2", "c10", "c100"]);
-    expect(tokenListRows(rows, context, {kind: "type", type: "color"}, "root / 2").map(row => row.id)).toEqual(["c2", "c10", "c100"]);
-    expect(tokenNavigation(rows, context)).toEqual(branches);
-    expect(creationParent(root.scope)).toBeNull();
-    expect(creationParent({kind: "type", type: "color", layer: "primitive"})).toBeNull();
-    expect(creationParent({kind: "type", type: "color", location: {kind: "group", id: "root"}})).toBe("root");
+    const branches = tokenNavigation(rows, context);
+    const root = branches.find(branch => branch.scope.kind === "group" && branch.scope.id === "root")!;
+    expect(root.count).toBe(7);
+    expect(root.types).toEqual(["color", "dimension", "duration"]);
+    expect(root.children.map(branch => branch.label)).toEqual(["2", "10"]);
+    expect(root.children[0].count).toBe(3);
+    expect(branches).toHaveLength(2);
+    expect(branches.map(branch => branch.label)).toEqual(["root · lookalik", "root · root"]);
+    expect(tokenNavigation([], context)).toHaveLength(2);
+    expect(tokenNavigation([], context)[0].count).toBe(0);
+    expect(tokenListRows(rows, context, {kind: "ungrouped"}, "").map(row => row.id)).not.toContain("orphan");
+    expect(tokenListRows(rows, context, {kind: "all-tokens"}, "")).toHaveLength(rows.length);
+    expect(creationParent({kind: "ungrouped"})).toBeNull();
+    expect(creationParent(root.scope)).toBe("root");
   });
-  it("keeps identities through rename/move, disambiguates equal paths and drops empty branches", () => {
+  it("intersects filters without changing group order or complete membership", () => {
     const source = snapshot(), context = projectContext(source), rows = displayRows(source, 0, 100);
-    const scope = {kind: "type" as const, type: "color" as const, layer: "Unspecified" as const, location: {kind: "group" as const, id: "lookalike"}};
-    expect(tokenListRows(rows, context, scope, "").map(row => row.id)).toEqual(["lookalike"]);
-    const changed = projectContext({...source, groups: source.groups.map(group => group.id === "lookalike" ? {...group, localName: "renamed", parentGroupId: source.groups[0].id} : group)});
-    expect(tokenListRows(rows, changed, scope, "").map(row => row.id)).toEqual(["lookalike"]);
-    expect(tokenNavigation(rows, context).find(branch => branch.scope.type === "color")!.children!.find(branch => branch.scope.layer === "Unspecified")!.children!.find(branch => branch.scope.location?.kind === "group" && branch.scope.location.id === "lookalike")!.label).toContain("lookalik");
-    expect(tokenNavigation([], context)).toEqual([]);
-    expect(tokenNavigation(rows.filter(row => row.type !== "duration"), context).some(branch => branch.scope.type === "duration")).toBe(false);
-    const layered = [...rows, {...rows[0], id: "direct", parentGroupId: "root"}];
-    const leaves = tokenNavigation(layered, context)[0].children![0].children!;
-    expect(leaves.find(leaf => leaf.scope.location?.kind === "group" && leaf.scope.location.id === "root")?.count).toBe(4);
-    expect(leaves.find(leaf => leaf.scope.location?.kind === "group" && leaf.scope.location.id === "sub2")?.count).toBe(3);
+    const location = {kind: "group" as const, id: "root"};
+    expect(tokenListRows(rows, context, location, "", {type: "color", layer: "all"}).map(row => row.id)).toEqual(["semantic", "c2", "c10", "c100", "component"]);
+    expect(tokenListRows(rows, context, location, "ROOT / 2", {type: "color", layer: "primitive"}).map(row => row.id)).toEqual(["c2", "c10", "c100"]);
+    expect(tokenListRows(rows, context, location, "", {type: "boolean", layer: "all"})).toEqual([]);
+    expect(tokenListRows(rows, context, location, "", {type: "duration", layer: "Unspecified"}).map(row => row.id)).toEqual(["duration"]);
   });
-  it("renders separate current scope and disclosure controls, with single-token paths always expanded", () => {
-    const source = snapshot(), context = projectContext(source), rows = displayRows(source, 0, 100), branches = tokenNavigation(rows, context);
-    const color = branches[0], duration = branches.find(branch => branch.scope.type === "duration")!;
-    const render = (branch: typeof color) => renderToStaticMarkup(<TypeBranch branch={branch} depth={0} view={branch.scope} collapsed={new Set([scopeKey(branch.scope)])} onToggle={() => {}} onSelect={() => {}} />);
-    const closed = render(color), single = render(duration);
-    expect(closed).toContain('aria-current="page"');
-    expect(closed).toContain('aria-expanded="false"');
-    expect(closed).toContain('inert=""');
-    expect(closed).toContain('aria-hidden="true"');
-    expect(single).not.toContain('aria-expanded=');
-    expect(single).not.toContain('inert=');
-    expect(single).toContain('data-expanded="true"');
-    expect(single).toContain("Unspecified")
+  it("keeps disclosure independent even for zero-count branches", () => {
+    const context = projectContext(snapshot());
+    const branch = tokenNavigation([], context).find(branch => branch.children.length)!;
+    const html = renderToStaticMarkup(<GroupBranch branch={branch} view={branch.scope} collapsed={new Set([scopeKey(branch.scope)])} complete onToggle={() => {}} onSelect={() => {}} />);
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('hidden=""');
   });
 });
