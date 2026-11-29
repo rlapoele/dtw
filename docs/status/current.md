@@ -10,6 +10,17 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
+## Namespace headings separated from filters — 29 November 2026
+
+The [heading convention](../project/presentation-conventions.md#namespace-heading-and-filter-context--29-november-2026)
+now separates group/root location from type/layer context. Unscoped locations retain
+All tokens; sidebar organization is unchanged. Presentation typecheck, three focused
+rendering tests and whitespace checks passed. Live desktop inspection showed blue
+with Type: Colors · Layer: Primitive beneath it. The app showed its editing-paused
+retention notice during inspection; no recovery action or draft edit was performed.
+Root, nested paths and unrestricted scopes were covered by rendering tests.
+Human acceptance pending. Suggested commit: `fix: separate namespace headings from token filters`.
+
 ## Stacked field labels aligned — 29 November 2026
 
 The user requested the Layer label's spacing across stacked form fields. Shared

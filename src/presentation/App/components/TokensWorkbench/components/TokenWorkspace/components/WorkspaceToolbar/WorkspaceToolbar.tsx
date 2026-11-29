@@ -1,5 +1,5 @@
 import { WorkspaceHeading } from "@presentation/App/components/TokensWorkbench/components/WorkspaceHeading";
-import { typeScopeLabel } from "@presentation/App/components/TokensWorkbench/helpers/token-navigation";
+import { typeLabel, layerLabel } from "@presentation/App/components/TokensWorkbench/helpers/token-type-presentation";
 import type { TokenBrowseView } from "@presentation/App/components/TokensWorkbench/helpers/browse-view";
 import { Button } from "@presentation/ui/button";
 import { Icon } from "@presentation/ui/icon";
@@ -26,6 +26,12 @@ export function WorkspaceToolbar({
 }) {
   const allContent = view.kind === "all-content",
     group = view.kind === "group" ? view.id : null;
+  const location = view.kind === "type" ? view.location : undefined;
+  const headingGroup = location?.kind === "group" ? location.id : group;
+  const title = allContent ? "All content"
+    : location?.kind === "root" ? "Project root"
+    : headingGroup !== null ? groupLabels.get(headingGroup) ?? "Missing group"
+    : "All tokens";
   return (
     <>
       <div className="panel-header mb-6.5 grid items-start gap-x-3 gap-y-2">
@@ -50,13 +56,17 @@ export function WorkspaceToolbar({
         <div className="col-span-2 min-w-0">
         <WorkspaceHeading
           eyebrow=""
-          title={view.kind === "type" ? typeScopeLabel(view, groupLabels) : allContent
-            ? "All content" : group === null ? "All tokens" : (groupLabels.get(group) ?? "Missing group")}
+          title={title}
           onRename={group === null ? undefined : onRenameGroup}
           renameDisabled={blocked}
         />
+        {view.kind === "type" && (
+          <p className="text-caption text-muted-foreground">
+            Type: {typeLabel(view.type)} · Layer: {view.layer ? layerLabel(view.layer) : "All layers"}
+          </p>
+        )}
         </div>
-        <p className="col-span-2 text-xs/normal text-muted-foreground">
+        <p className="col-span-2 mt-2 text-base text-muted-foreground">
           {allContent ? "Every group and token, including items outside the group tree." : group === null ? "Browse and create tokens." : "Browse and create tokens in this group."}
         </p>
       </div>

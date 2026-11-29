@@ -32,6 +32,3 @@ export function tokenNavigation(rows: readonly DisplayRow[], context: ProjectCon
       })}];
   });
 }
-export function typeScopeLabel(scope: TokenTypeScope, labels: Map<string, string>): string {
-  return [typeLabel(scope.type), scope.layer && layerLabel(scope.layer), scope.location && (scope.location.kind === "root" ? "Project root" : labels.get(scope.location.id) ?? "Missing group")].filter(Boolean).join(" / ");
-}

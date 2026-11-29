@@ -677,3 +677,14 @@ labels use `mb-1`, including description and color-component/alpha labels.
 Ramp table labels already use `gap-1`. Spacing between fields, helper text and
 inline checkbox/radio labels remains separately owned. This supersedes the
 previous 0.4375rem stacked-label gap.
+
+## Namespace heading and filter context — 29 November 2026
+
+The workspace heading shows the selected group's existing identity-safe path label
+or Project root for an explicit root location. Type/layer scopes without a location
+keep All tokens: they span groups, not only root tokens. Type and layer appear in
+separate secondary context (`Type: Colors · Layer: Primitive`); an unrestricted
+layer reads All layers. Type/layer labels must not look like namespace path segments.
+The sidebar's type → layer → location organization, filtering, creation target and
+rename eligibility remain unchanged. This refines Increment 018's scope-heading
+presentation without changing its navigation semantics.
