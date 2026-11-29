@@ -16,9 +16,10 @@ The [Increment 025 follow-up](../increments/025-group-navigation-and-token-filte
 moves Edit ramp before the creation buttons, removes row Ramp and sidebar New group
 actions, labels Search tokens and matches both filter backgrounds to it.
 Presentation typecheck, 24 focused tests and read-only live layout/background checks
-passed. Human visual acceptance pending; prior qualification limits remain unchanged.
-Existing staged work is preserved and these changes remain unstaged.
-Suggested commit: `fix: streamline token toolbar actions and filter fields`.
+passed. **Completed and user-accepted:** on 29 November 2026 the user confirmed
+these refinements look good and requested recording acceptance. This acceptance
+covers the five toolbar/filter refinements; prior qualification limits and the
+broader Increment 025 acceptance status remain unchanged.
 
 ## Group-first navigation implementation authorized — 29 November 2026
 

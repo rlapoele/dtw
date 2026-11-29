@@ -190,7 +190,11 @@ passed. Read-only live inspection confirmed toolbar order, no row Ramp/sidebar
 creation buttons, aligned fields and identical computed backgrounds. No authored
 data was modified. Implementing-agent review only; wider qualification was not
 restarted. This separately requested follow-up used approximately three minutes
-of focused checking, no browser harness repair, and remains visually unaccepted.
-Existing staged changes were preserved; follow-up changes remain unstaged.
+of focused checking and no browser harness repair.
+
+**Completed and user-accepted — 29 November 2026:** the user confirmed these five
+refinements look good and explicitly requested recording acceptance. This closes
+the follow-up visual acceptance only; broader Increment 025 acceptance and prior
+verification limits remain unchanged.
 
 Suggested commit: `fix: streamline token toolbar actions and filter fields`.
