@@ -15,5 +15,5 @@ export function InspectorHeading({ children, active = true }: { children: ReactN
     observer.observe(heading);
     return () => { observer.disconnect(); scroller.style.scrollPaddingTop = ""; };
   }, [active]);
-  return <div ref={headingRef} className="inspector-heading sticky top-0 z-10 bg-surface border-b-hairline border-border p-4">{children}</div>;
+  return <div ref={headingRef} className="inspector-heading sticky top-0 z-10 bg-surface border-b-hairline border-border px-6 py-4 mobile:px-4">{children}</div>;
 }

@@ -248,7 +248,7 @@ export function RampWorkbench({
       <div className="flex flex-col min-h-0 h-full">
         <InspectorHeader title={selected ? "COLOR TOKEN" : "RAMP SETTINGS"} readFailure="" targetUnavailable="" editable selected inspectorExpanded={inspectorExpanded} onToggle={onToggleInspector} />
         <div id="token-inspector-content" inert={!inspectorExpanded} aria-hidden={!inspectorExpanded} className="inspector-content overflow-auto min-h-0 flex-1 bg-surface">
-          <div hidden={selected !== null} className="p-5 space-y-4">
+          <div hidden={selected !== null} className="px-6 py-5 mobile:px-4 space-y-4">
             <h2>Ramp settings</h2>
             <p className="text-caption">One shared draft · {draft.steps.length} Primitive color tokens</p>
             <RampSeedFields
@@ -524,7 +524,7 @@ export function RampWorkbench({
             <p>Complete the invalid step inputs before Apply.</p>
           )}
         </div>
-        <footer hidden={!inspectorExpanded} className="border-t border-border bg-background p-4 flex flex-wrap gap-2">
+        <footer hidden={!inspectorExpanded} className="border-t border-border bg-background px-6 py-4 mobile:px-4 flex flex-wrap gap-2">
           <p className="w-full text-caption">
             Apply saves the complete ramp and {impacts?.required.length ?? 0}{" "}
             reviewed reference occurrences.

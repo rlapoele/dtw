@@ -4,9 +4,9 @@ export function ProjectInspector({ entry, missing, catalogueUnavailable = false,
   entry?: CatalogueEntry; missing: boolean; catalogueUnavailable?: boolean; disabled: boolean; onOpen: (id: string) => void;
   onDownload: (entry: Extract<CatalogueEntry, { status: "supported" }>) => void;
 }) {
-  if (!entry) return <div className="p-6"><h2 className="text-inspector font-semibold">Select a project</h2><p className="mt-3 text-muted-foreground">Select a project to inspect it.</p></div>;
+  if (!entry) return <div className="p-6 mobile:px-4"><h2 className="text-inspector font-semibold">Select a project</h2><p className="mt-3 text-muted-foreground">Select a project to inspect it.</p></div>;
   const supported = entry.status === "supported" && !missing;
-  return <div className="p-6 space-y-5">
+  return <div className="p-6 mobile:px-4 space-y-5">
     <div><p className="text-caption text-muted-foreground">PROJECT</p><h2 className="text-inspector font-semibold wrap-anywhere mt-2">{entry.status === "supported" ? entry.name || "(unnamed project)" : "Project unavailable"}</h2></div>
     {supported && <div className="flex flex-col gap-3"><Button variant="default" disabled={disabled} onClick={() => onOpen(entry.id)}>Open project</Button><Button disabled={disabled} onClick={() => onDownload(entry)}>Download backup</Button></div>}
     <dl className="space-y-4 text-caption">

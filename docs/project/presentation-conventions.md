@@ -636,3 +636,16 @@ the everyday browsing entry points. The inventory title remains All content.
 
 This supersedes the navigation placement in Increment 007 AC-24 and Increment
 018 AC-1; their inventory reachability and data guarantees remain unchanged.
+
+## Side-panel horizontal padding — 29 November 2026
+
+At the user's request, expanded navigation and project/group/token/ramp inspector
+content uses `px-6` (1.5rem), reduced to `mobile:px-4` (1rem). Apply this to
+panel headers, content sections and footers at their existing owners; nested
+controls retain their own internal padding. Vertical spacing remains specific
+to each section. Toggle-bearing headers use `px-1.5`: the icon button centres
+then align visually with the 1.5rem content inset, accounting for the button
+hit area. This also preserves the collapsed rail geometry. The mobile inspector
+header has no toggle and retains `mobile:px-4`.
+The desktop navigation heading's existing absolute positioning retains a matching
+1.5rem text inset. No component, state or command ownership changes.

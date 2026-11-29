@@ -10,6 +10,20 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
+## Side-panel padding aligned — 29 November 2026
+
+Navigation and inspector horizontal insets now follow the
+[shared padding convention](../project/presentation-conventions.md#side-panel-horizontal-padding--29-november-2026):
+24px at the default root size, 16px on mobile. Following user feedback,
+toggle-bearing headers retain 6px outer padding so the chevrons, rather than
+the button hit-area edges, align with content; collapsed rails stay compact.
+This aligns token/ramp title blocks, group/ramp content, ramp actions, project
+content and navigation/header spacing. Presentation typecheck and whitespace
+checks passed. Initial live desktop inspection confirmed 24px content insets and
+inspector collapse/reopen. Mobile and ramp variants were source-reviewed only.
+Implementing-agent review; human visual acceptance pending. No broader
+qualification restarted. Suggested commit: `style: align side-panel horizontal padding`.
+
 ## Inspector empty state and diagnostic navigation accepted — 29 November 2026
 
 **Completed and user-accepted.** On 29 November the user confirmed both fixes
