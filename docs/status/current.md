@@ -10,7 +10,13 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
-## Inventory moved behind diagnostics — 29 November 2026
+## Inspector empty state and diagnostic navigation accepted — 29 November 2026
+
+**Completed and user-accepted.** On 29 November the user confirmed both fixes
+look good and subsequently reported committing them. The inspector empty state
+fills the available height below its header and vertically centers its message.
+Live browser measurements confirmed matching container/empty-state heights and
+zero vertical centering offset; presentation typecheck and whitespace checks passed.
 
 The user requested removing All content from main navigation. The shared pane/drawer
 navigation entry and unused callback are removed; **Project diagnostics → Inspect
@@ -21,9 +27,8 @@ Presentation typecheck and 11 focused tests passed. Live browser verification
 confirmed the absent navigation item and opening the complete 2-group/13-token
 inventory through diagnostics. Shared drawer wiring was source-reviewed, not
 browser-replayed. Implementing-agent review only; no broader qualification reopened.
-The preceding empty-inspector centering change remains intact. Human visual acceptance
-is pending; staging, committing and pushing remain user-owned.
-Suggested commit: `fix: move content inventory behind project diagnostics`.
+Acceptance covers these two fixes only; earlier increment acceptance and deferred
+qualification remain unchanged. No further work is pending for these fixes.
 
 ## Ramp inspector container aligned — 27 November 2026
 
