@@ -10,6 +10,25 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
+## Group-first navigation mockup V1 — 29 November 2026
+
+The user chose the group-tree plus independent type/layer-filter direction for
+exploration and requested a mockup before implementation. The standalone
+[V1 proposal](../../prototypes/group-navigation-v1/DESIGN-V1.md) and
+[interactive mockup](../../prototypes/group-navigation-v1/index.html) include nested
+namespace groups, Ungrouped, mixed token types, empty groups, stable counts and
+retained selection. The user-requested V1 amendment adds a dedicated Type column
+and full token paths beneath local names, including the token name; ungrouped
+paths contain only that name. Columns now follow Name → Value → Type → Layer. Seven distinct Heroicons Outline
+type icons accompany list type labels and compact contained-type indicators in
+navigation; folders remain structural. Desktop visual inspection passed for these
+prototype amendments.
+Spacing/sizing illustrate Dimension values; type/layer do not become path segments. The user described the initial preview as promising, not
+final approval. Desktop browser checks exercised layer filtering, retained selection,
+empty-group access and clearing filters. No production implementation or analyst
+review is authorized yet. Next: collect feedback on V1 and refine the proposal.
+Suggested commit: `docs: prototype group-first token navigation`.
+
 ## Namespace headings separated from filters — 29 November 2026
 
 The [heading convention](../project/presentation-conventions.md#namespace-heading-and-filter-context--29-november-2026)
