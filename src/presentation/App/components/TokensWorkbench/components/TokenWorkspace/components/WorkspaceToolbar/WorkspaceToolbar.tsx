@@ -28,14 +28,8 @@ export function WorkspaceToolbar({
     group = view.kind === "group" ? view.id : null;
   return (
     <>
-      <div className="panel-header mb-6.5 grid  items-start gap-x-3 gap-y-2">
-        <WorkspaceHeading
-          eyebrow={allContent ? "" : "Tokens"}
-          title={view.kind === "type" ? typeScopeLabel(view, groupLabels) : allContent
-            ? "All content" : group === null ? "All tokens" : (groupLabels.get(group) ?? "Missing group")}
-          onRename={group === null ? undefined : onRenameGroup}
-          renameDisabled={blocked}
-        />
+      <div className="panel-header mb-6.5 grid items-start gap-x-3 gap-y-2">
+        <span className="eyebrow uppercase text-muted-foreground font-semibold">{allContent ? "" : "Tokens"}</span>
         <div className="workspace-creation flex flex-nowrap gap-2">
           <Button size="panel" className="workspace-create mobile:w-9 mobile:min-w-9 mobile:px-0" title="New group" aria-label="New group" disabled={blocked} onClick={onCreateGroup}>
             <Icon name="folder" /><span className="inline mobile:hidden">New group</span>
@@ -52,6 +46,15 @@ export function WorkspaceToolbar({
           <Icon name="plus" />
           <span className="inline mobile:hidden">New token</span>
         </Button>
+        </div>
+        <div className="col-span-2 min-w-0">
+        <WorkspaceHeading
+          eyebrow=""
+          title={view.kind === "type" ? typeScopeLabel(view, groupLabels) : allContent
+            ? "All content" : group === null ? "All tokens" : (groupLabels.get(group) ?? "Missing group")}
+          onRename={group === null ? undefined : onRenameGroup}
+          renameDisabled={blocked}
+        />
         </div>
         <p className="col-span-2 text-xs/normal text-muted-foreground">
           {allContent ? "Every group and token, including items outside the group tree." : group === null ? "Browse and create tokens." : "Browse and create tokens in this group."}

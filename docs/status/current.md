@@ -10,6 +10,17 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
+## Workspace title given full width — 29 November 2026
+
+The user requested placing creation buttons alongside the Tokens eyebrow so the
+current path can use the row below. The
+[toolbar layout](../project/presentation-conventions.md#workspace-title-and-actions--29-november-2026)
+is implemented. Live desktop inspection confirmed Colors / Primitive / blue fits
+on one line at the annotated width. Presentation typecheck, two existing toolbar
+rendering tests and whitespace checks passed. No application state or draft was
+changed by the verification. Human visual acceptance remains pending.
+Suggested commit: `style: give workspace titles a full-width row`.
+
 ## Side-panel padding aligned — 29 November 2026
 
 Navigation and inspector horizontal insets now follow the

@@ -648,3 +648,12 @@ offset so their icon centres align with the content inset. Collapsed headers ret
 `px-1.5` and no button offset to preserve rail geometry. The mobile inspector has
 no collapse button. Navigation heading text retains the same 1rem inset through
 its existing absolute positioning and padding. No state or command owners change.
+
+## Workspace title and actions — 29 November 2026
+
+At the user's request, WorkspaceToolbar places the Tokens eyebrow and creation
+buttons on the first row. The current title/path and its existing group rename
+control occupy a full-width row underneath, followed by the helper text. Long
+paths can wrap naturally without competing with creation buttons for width.
+This supersedes the earlier side-by-side title/action geometry for this toolbar;
+shared WorkspaceHeading and the ramp workspace retain their existing contracts.
