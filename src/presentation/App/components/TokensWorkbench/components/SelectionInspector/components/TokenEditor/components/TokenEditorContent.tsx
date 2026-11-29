@@ -161,7 +161,7 @@ export function TokenEditorContent({
             </>}
           </div>}>
           {(editable || dirty) ? <>
-            <label htmlFor={descriptionId} className="block text-caption font-medium mb-1.75">Description</label>
+            <label htmlFor={descriptionId} className="block text-caption font-medium mb-1">Description</label>
             <textarea id={descriptionId} ref={descriptionRef} rows={3} value={session.description} disabled={disabled}
               onChange={event => changeDescription(event.target.value)}
               className="block w-full min-w-0 rounded-md border-2 border-input bg-background text-foreground px-2.5 py-2 text-caption resize-y mb-4.25" />

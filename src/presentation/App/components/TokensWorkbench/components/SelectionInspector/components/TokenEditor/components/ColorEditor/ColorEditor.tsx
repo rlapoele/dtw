@@ -205,7 +205,7 @@ export function ColorEditor({
             >
               <label
                 htmlFor={`color-component-${i}`}
-                className="component-value min-w-0 m-0 text-caption font-medium wrap-anywhere"
+                className="component-value min-w-0 mt-0 mx-0 mb-1 text-caption font-medium wrap-anywhere"
               >
                 {label}
               </label>
@@ -275,7 +275,7 @@ export function ColorEditor({
       <div className="component-control flex min-w-0 flex-col mb-1 alpha-control pt-1">
         <label
           htmlFor="color-alpha"
-          className="component-value min-w-0 m-0 text-caption font-medium"
+          className="component-value min-w-0 mt-0 mx-0 mb-1 text-caption font-medium"
         >
           Alpha
         </label>

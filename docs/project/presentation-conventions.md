@@ -668,3 +668,12 @@ description, layer and passive display preferences do not reveal it. Invalid
 changed drafts retain unavailable-preview feedback. Resolved inspection continues
 to show only the applied preview. Draft visibility does not compare rendered CSS
 colors, so distinct authored values are not hidden by preview rounding.
+
+## Stacked form-label spacing — 29 November 2026
+
+Use the Layer field's `mb-1` (0.25rem) label-to-control spacing consistently.
+Shared Field uses `gap-1` between label text and its control; standalone stacked
+labels use `mb-1`, including description and color-component/alpha labels.
+Ramp table labels already use `gap-1`. Spacing between fields, helper text and
+inline checkbox/radio labels remains separately owned. This supersedes the
+previous 0.4375rem stacked-label gap.

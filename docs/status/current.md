@@ -10,6 +10,17 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
+## Stacked field labels aligned — 29 November 2026
+
+The user requested the Layer label's spacing across stacked form fields. Shared
+Field and standalone description/component labels now use the
+[0.25rem convention](../project/presentation-conventions.md#stacked-form-label-spacing--29-november-2026).
+Presentation typecheck and whitespace checks passed. Live inspector measurements
+confirmed 4px for Description, Layer, color-space/scale, HEX, components and Alpha.
+Dialog and ramp consumers were source-reviewed; no form values were changed.
+Existing unrelated toggle edits were preserved. Human visual acceptance pending.
+Suggested commit: `style: standardize stacked form-label spacing`.
+
 ## Inspector color comparison refined — 29 November 2026
 
 The [comparison layout](../project/presentation-conventions.md#inspector-color-comparison--29-november-2026)

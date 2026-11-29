@@ -22,7 +22,7 @@ export function TokenNavigationPane({
         <Button
           variant="ghost"
           size="icon"
-          className={`sidebar-toggle ml-auto ${expanded ? "-mr-4.5" : ""}`}
+          className={`sidebar-toggle ml-auto ${expanded ? "-mr-4" : ""}`}
           aria-label={
             expanded ? "Collapse token navigation" : "Expand token navigation"
           }
