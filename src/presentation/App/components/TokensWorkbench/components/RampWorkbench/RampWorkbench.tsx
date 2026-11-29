@@ -566,7 +566,7 @@ export function RampWorkbench({
         ref={panel}
         hidden={hidden}
         tabIndex={-1}
-        className="token-panel overflow-auto min-w-0 p-6"
+        className="token-panel overflow-auto min-w-0 px-6 py-1.5"
       >
         <WorkspaceHeading title={title} onRename={onRename} renameDisabled={disabled} />
         <p className="text-caption mb-4">

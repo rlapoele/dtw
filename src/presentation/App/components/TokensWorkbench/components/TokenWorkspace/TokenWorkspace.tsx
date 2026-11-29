@@ -65,7 +65,7 @@ export function TokenWorkspace({
       hidden={hidden}
       ref={node => { panel.current = node; if (surfaceRef) surfaceRef.current = node; }}
       tabIndex={-1}
-      className="token-panel relative min-w-0 min-h-0 overflow-auto p-6 compact:px-4 compact:py-5"
+      className="token-panel relative min-w-0 min-h-0 overflow-auto px-6 pt-3.75 pb-1.5 compact:px-4"
     >
       <WorkspaceToolbar
         view={view}
