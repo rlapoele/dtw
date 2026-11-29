@@ -2,7 +2,7 @@
 
 > Last updated: 29 November 2026
 >
-> Phase: Increment 024 implemented and independently reviewed; bounded follow-up complete, human acceptance pending. Increment 023 implemented and independently reviewed; user acceptance pending. Increment 022 completed, independently reviewed and user-accepted; verification limits retained. Increment 021 implemented and independently reviewed; user acceptance pending. Increment 020 completed, independently reviewed and user-accepted; verification limits retained. Increment 019 completed, independently reviewed and user-accepted; verification limits retained. Increment 018 implemented and independently reviewed; runtime acceptance gaps remain. Increment 017 implemented and independently reviewed; user acceptance pending. Increment 016 completed, independently reviewed and user-accepted; verification limits retained.
+> Phase: Increment 025 draft contract prepared; final agreement and implementation authorization pending. Increment 024 implemented and independently reviewed; bounded follow-up complete, human acceptance pending. Increment 023 implemented and independently reviewed; user acceptance pending. Increment 022 completed, independently reviewed and user-accepted; verification limits retained. Increment 021 implemented and independently reviewed; user acceptance pending. Increment 020 completed, independently reviewed and user-accepted; verification limits retained. Increment 019 completed, independently reviewed and user-accepted; verification limits retained. Increment 018 implemented and independently reviewed; runtime acceptance gaps remain. Increment 017 implemented and independently reviewed; user acceptance pending. Increment 016 completed, independently reviewed and user-accepted; verification limits retained.
 > Increment 015 completed, independently reviewed and user-accepted; Increment 014
 > completed and user-accepted. Earlier qualification limits retained. Increment 013 implemented/reviewed;
 > earlier acceptance gaps preserved
@@ -10,24 +10,30 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
-## Group-first navigation mockup V1 — 29 November 2026
+## Group-first navigation contract prepared — 29 November 2026
 
-The user chose the group-tree plus independent type/layer-filter direction for
-exploration and requested a mockup before implementation. The standalone
-[V1 proposal](../../prototypes/group-navigation-v1/DESIGN-V1.md) and
-[interactive mockup](../../prototypes/group-navigation-v1/index.html) include nested
-namespace groups, Ungrouped, mixed token types, empty groups, stable counts and
-retained selection. The user-requested V1 amendment adds a dedicated Type column
-and full token paths beneath local names, including the token name; ungrouped
-paths contain only that name. Columns now follow Name → Value → Type → Layer. Seven distinct Heroicons Outline
-type icons accompany list type labels and compact contained-type indicators in
-navigation; folders remain structural. Desktop visual inspection passed for these
-prototype amendments.
-Spacing/sizing illustrate Dimension values; type/layer do not become path segments. The user described the initial preview as promising, not
-final approval. Desktop browser checks exercised layer filtering, retained selection,
-empty-group access and clearing filters. No production implementation or analyst
-review is authorized yet. Next: collect feedback on V1 and refine the proposal.
-Suggested commit: `docs: prototype group-first token navigation`.
+The user approved the [V1 proposal](../../prototypes/group-navigation-v1/DESIGN-V1.md)
+for analyst review. A separate analyst prepared the draft
+[Increment 025 contract](../increments/025-group-navigation-and-token-filters.md).
+It covers the namespace group tree, independent type/layer filters, full token
+paths, Name → Value → Type → Layer columns and distinct Heroicons Outline icons.
+The prototype's seven type glyphs were checked against the installed Heroicons
+Outline package. Spacing/sizing remain groups containing Dimension values.
+
+The user agreed that selecting a ramp group browses tokens, with an explicit
+Edit ramp action; compact rows show labeled Type/Layer metadata; color list values
+use six-digit HEX for exact alpha 1 and eight-digit HEX otherwise. Inspector
+precision and authored data remain unchanged. The amended
+[interactive mockup](../../prototypes/group-navigation-v1/index.html) illustrates
+Edit ramp and a translucent color; desktop inspection confirmed the ramp action
+alongside the token list. Its compact layout is illustrative; the contract records
+the agreed metadata adaptation.
+
+Review was bounded source/requirements review, not production qualification.
+No production implementation has started. Next: final user review/agreement to the
+contract and amended design, then explicit implementation authorization. Earlier
+verification limits and acceptance gaps remain unchanged.
+Suggested commit: `docs: define group navigation and token filter contract`.
 
 ## Namespace headings separated from filters — 29 November 2026
 
