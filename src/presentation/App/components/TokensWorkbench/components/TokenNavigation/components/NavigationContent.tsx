@@ -11,9 +11,7 @@ export function NavigationContent({
   rows, collapsed, onToggle, complete,
   project,
   view,
-  unavailable,
   onSelect,
-  onCreateGroup,
 }: {
   complete: boolean;
   rows: readonly import("@application/retention/projections").DisplayRow[];
@@ -21,9 +19,7 @@ export function NavigationContent({
   onToggle: (key: string) => void;
   project: ProjectContext | undefined;
   view: TokenBrowseView;
-  unavailable: boolean;
   onSelect: (view: TokenBrowseView) => void;
-  onCreateGroup: () => void;
 }) {
   const branches = useMemo(() => tokenNavigation(rows, project), [rows, project]);
   return (
@@ -53,18 +49,7 @@ export function NavigationContent({
       </Button>
       <div className="nav-label uppercase text-muted-foreground font-semibold px-3 pb-2.5 mt-6">Groups</div>
       <ul className="group-tree">{branches.map(branch => <GroupBranch key={JSON.stringify(branch.scope)} branch={branch} view={view} collapsed={collapsed} onToggle={onToggle} onSelect={onSelect} complete={complete} />)}</ul>
-      <Button
-        className="nav-item w-full add-group text-muted-foreground mt-4"
-        variant="navigation"
-        size="navigation"
-        disabled={unavailable}
-        onClick={() => {
-          onCreateGroup();
-        }}
-      >
-        <Icon name="plus" className="icon block" />
-        New group
-      </Button>
+
     </>
   );
 }

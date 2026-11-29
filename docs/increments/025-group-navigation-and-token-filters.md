@@ -173,3 +173,24 @@ stopped after the focused checks; no further browser campaign is started. Human 
 Staging, committing and pushing remain user-owned.
 
 Suggested implementation commit: `feat: browse namespace groups with independent token filters`.
+
+
+## User-requested toolbar refinements — 29 November 2026
+
+The user requested and authorized five small follow-up changes: Edit ramp precedes
+New group and New token in the main toolbar; per-token Ramp actions are removed;
+Search tokens receives a visible label; Type and Layer share its surface background;
+the sidebar New group action is removed. This supersedes AC-6/D-1's retention of
+member Ramp buttons. Ramp editing now uses the selected ramp group's toolbar action.
+
+Implemented with obsolete row/navigation callbacks removed. Select uses the shared
+class merger so explicit background overrides reliably replace its default.
+Presentation typecheck, 24 focused rendering/helper tests and whitespace checks
+passed. Read-only live inspection confirmed toolbar order, no row Ramp/sidebar
+creation buttons, aligned fields and identical computed backgrounds. No authored
+data was modified. Implementing-agent review only; wider qualification was not
+restarted. This separately requested follow-up used approximately three minutes
+of focused checking, no browser harness repair, and remains visually unaccepted.
+Existing staged changes were preserved; follow-up changes remain unstaged.
+
+Suggested commit: `fix: streamline token toolbar actions and filter fields`.

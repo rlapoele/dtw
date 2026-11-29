@@ -7,7 +7,7 @@ import { identityLabels, namespaceEntryDetails } from "@presentation/App/compone
 import { TokenValue } from "@presentation/App/components/TokensWorkbench/components/TokenWorkspace/components/TokenTable/components/TokenValue";
 
 
-export function TokenTable({ context, creationParentLabel = "Project root", rows, selected, query, noMatches = !!query, creationBlocked = false, onSelect, onEmptyAction, onOpenRamp, rampNavigationBlocked = false }: {
+export function TokenTable({ context, creationParentLabel = "Project root", rows, selected, query, noMatches = !!query, creationBlocked = false, onSelect, onEmptyAction }: {
   context: ProjectContext;
   creationParentLabel?: string;
   rows: readonly DisplayRow[];
@@ -17,16 +17,9 @@ export function TokenTable({ context, creationParentLabel = "Project root", rows
   creationBlocked?: boolean;
   onSelect(id: string): void;
   onEmptyAction(): void;
-  onOpenRamp?(groupId: string): void;
-  rampNavigationBlocked?: boolean;
 }) {
   const identity = useMemo(() => ({ labels: identityLabels(context.tokens), details: namespaceEntryDetails(context),
     tokens: new Map(context.tokens.map(token => [token.authored.id as string, token])) }), [context]);
-  const ramps = useMemo(() => {
-    const labels = identityLabels(context.groups, ["Project root", "All tokens"]);
-    return new Map(context.groups.flatMap(group => (group.authored.colorRamp?.members ?? []).map(member =>
-      [member.tokenId, { id: group.authored.id, label: labels.get(group.authored.id) ?? group.authored.localName }] as const)));
-  }, [context]);
   return (
     <div className="token-table @container border-t-hairline border-border">
       <div className="table-heading border-b-hairline border-border p-3 mobile:px-2 grid grid-cols-2 @3xl:grid-cols-12 compact:@3xl:grid-cols-2 mobile:grid-cols-1 mobile:@3xl:grid-cols-1 gap-3 text-muted-foreground">
@@ -39,7 +32,6 @@ export function TokenTable({ context, creationParentLabel = "Project root", rows
         const token = identity.tokens.get(row.id);
         const detail = identity.details.get(JSON.stringify(["token", row.id]));
         const layer = layerLabel(row.layer);
-        const ramp = ramps.get(row.id);
         return <div key={row.id}
           className={`token-row border-0 border-b-hairline border-border hover:bg-row-hover relative grid grid-cols-2 @3xl:grid-cols-12 compact:@3xl:grid-cols-2 mobile:grid-cols-1 mobile:@3xl:grid-cols-1 gap-3 items-start w-full text-left p-3 mobile:px-2 ${selected === row.id ? "selected bg-selected" : "bg-transparent"}`}
           >
@@ -53,9 +45,7 @@ export function TokenTable({ context, creationParentLabel = "Project root", rows
               {row.description !== undefined && <span className="hidden @3xl:line-clamp-1 compact:@3xl:hidden mt-2 text-caption text-muted-foreground wrap-anywhere">{row.description}</span>}
             </span>
             </button>
-            {ramp && onOpenRamp && <button type="button" disabled={rampNavigationBlocked}
-              className="flex items-center gap-1.5 min-h-9 mt-1 text-caption text-muted-foreground hover:text-foreground rounded-sm text-left wrap-anywhere disabled:opacity-45 disabled:cursor-default"
-              onClick={() => onOpenRamp(ramp.id)}><Icon name="swatch" />Ramp · {ramp.label}</button>}
+
           </span>
           <span className="min-w-0 @3xl:col-span-4 compact:@3xl:col-span-1"><TokenValue row={row} targetLabel={row.targetId === undefined ? undefined : identity.labels.get(row.targetId)} /></span>
           <span className="hidden @3xl:flex @3xl:col-span-2 compact:@3xl:hidden items-center gap-1.5 min-w-0 text-caption text-muted-foreground wrap-anywhere"><Icon name={typeIcon(row.type)} />{typeLabel(row.type)}</span>

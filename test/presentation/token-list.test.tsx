@@ -62,14 +62,14 @@ describe("production token list properties and contextual ordering", () => {
     expect(render("broken")).toContain("Color unavailable");
     expect(render("dimension")).toContain("12 px");
   });
-  it("offers only explicit members a renamed ramp destination, not siblings or aliases", () => {
+  it("does not duplicate ramp editing actions on token rows", () => {
     const source = snapshot(), context = projectContext(source), rows = displayRows(source, 0, 100);
     const group = context.groups.find(group => group.authored.id === "sub2")!;
     const changed = { ...context, groups: context.groups.map(entry => entry === group ? {
       ...entry, path: {status: "derived" as const, path: ["renamed"]}, authored: {...entry.authored, localName: "renamed", colorRamp: {members: [{tokenId: "c2", colorOrigin: "generated"}]}}
     } : entry) } as typeof context;
-    const render = (id: string) => renderToStaticMarkup(<TokenTable context={changed} rows={rows.filter(row => row.id === id)} selected={null} query="" onSelect={() => {}} onEmptyAction={() => {}} onOpenRamp={() => {}} />);
-    expect(render("c2")).toContain("Ramp · renamed");
+    const render = (id: string) => renderToStaticMarkup(<TokenTable context={changed} rows={rows.filter(row => row.id === id)} selected={null} query="" onSelect={() => {}} onEmptyAction={() => {}} />);
+    expect(render("c2")).not.toContain("Ramp ·");
     expect(render("c10")).not.toContain("Ramp ·");
     expect(render("semantic")).not.toContain("Ramp ·");
   });

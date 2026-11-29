@@ -264,7 +264,6 @@ export function TokensWorkbench({
       onToggle={key => setCollapsedNavigation(previous => { const next = new Set(previous); if (next.has(key)) next.delete(key); else next.add(key); return next; })}
       project={context}
       view={view}
-      unavailable={blocked}
       onSelect={(next) => {
         if (!busy) {
           if(activeRamp){request(()=>{setView(next);setRampMode(null);setDirty(false);});}else setView(next);
@@ -273,7 +272,6 @@ export function TokensWorkbench({
           setNavigationOpen(false);
         }
       }}
-      onCreateGroup={() => open("group")}
     />
   );
   const recovery = (

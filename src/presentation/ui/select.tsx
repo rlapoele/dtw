@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { cn } from "@presentation/lib/cn";
 import { Icon } from "@presentation/ui/icon";
 // Keep native select semantics and keyboard behavior; the outline icon is decorative.
 export function Select({ className, ...props }: ComponentProps<"select">) {
@@ -6,7 +7,7 @@ export function Select({ className, ...props }: ComponentProps<"select">) {
     <span className="select-control block relative w-full">
       <select
         {...props}
-        className={`native-select  appearance-none w-full min-w-0 h-9 min-h-9 rounded-md border-2 border-input bg-background text-foreground pl-2.5 pr-9.5 text-xs/normal enabled:hover:border-control-hover disabled:opacity-45 disabled:cursor-default ${className ?? ""}`}
+        className={cn(`native-select  appearance-none w-full min-w-0 h-9 min-h-9 rounded-md border-2 border-input bg-background text-foreground pl-2.5 pr-9.5 text-xs/normal enabled:hover:border-control-hover disabled:opacity-45 disabled:cursor-default `, className)}
       />
       <Icon
         name="chevron-down"

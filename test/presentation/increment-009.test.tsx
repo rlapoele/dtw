@@ -12,7 +12,7 @@ const snapshot=admitSnapshot({project:{id:'p',name:'Legacy'},groups:[{id:'g',pro
 const context=projectContext(snapshot);
 it('keeps diagnostic inventory out of navigation and preserves root creation',()=>{
  const view={kind:'all-content'} as const;
- const html=renderToStaticMarkup(createElement(NavigationContent,{complete:true,rows:[],collapsed:new Set<string>(),onToggle(){},project:context,view,unavailable:false,onSelect(){},onCreateGroup(){}}));
+ const html=renderToStaticMarkup(createElement(NavigationContent,{complete:true,rows:[],collapsed:new Set<string>(),onToggle(){},project:context,view,onSelect(){}}));
  expect((html.match(/aria-current="true"/g)??[])).toHaveLength(0);
  expect(html).not.toContain('All content');
  expect(creationParent(view)).toBe(null);expect(creationParent({kind:'group',id:'g'})).toBe('g');

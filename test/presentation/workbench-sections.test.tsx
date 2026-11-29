@@ -7,7 +7,7 @@ import { TokensStatusBar } from "@presentation/App/components/TokensWorkbench/co
 function toolbar(view: ComponentProps<typeof WorkspaceToolbar>["view"], blocked = false) {
   return renderToStaticMarkup(createElement(WorkspaceToolbar, {
     view, blocked, query: "Preserved query", groupLabels: new Map([["g", "Brand / blue"]]),
-    filters: {type: "all", layer: "all"}, onFilters() {}, onClear() {}, onQuery() {}, onCreateToken() {}, onCreateGroup() {}, onRenameGroup() {},
+    filters: {type: "all", layer: "all"}, onFilters() {}, onClear() {}, onQuery() {}, onCreateToken() {}, onCreateGroup() {}, onRenameGroup() {}, onEditRamp: view.kind === "group" ? () => {} : undefined,
   }));
 }
 
@@ -19,8 +19,13 @@ it("keeps scope headings, search and rename visibility distinct without a toolba
   expect(root).not.toContain("Rename group");
   const group = toolbar({ kind: "group", id: "g" }, true);
   expect(group).toContain("Brand");
+  expect(group.indexOf('aria-label="Edit ramp"')).toBeLessThan(group.indexOf('aria-label="New group"'));
+  expect(group).toContain('>Search tokens</span>');
+  const selects = group.match(/<select[^>]+>/g) ?? [];
+  expect(selects).toHaveLength(2);
+  for (const select of selects) { expect(select).toContain("bg-surface"); expect(select).not.toContain("bg-background"); }
   expect(group).toContain("Rename group");
-  expect((group.match(/ disabled=""/g) ?? [])).toHaveLength(3);
+  expect((group.match(/ disabled=""/g) ?? [])).toHaveLength(4);
   expect(toolbar({ kind: "group", id: "missing" })).toContain("Missing group");
   const all = toolbar({ kind: "all-content" });
   expect(all).toContain("All content");

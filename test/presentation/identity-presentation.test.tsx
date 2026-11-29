@@ -117,9 +117,7 @@ describe("human identity labels in current consumers and the legacy TokenList fi
         complete: true, rows: [], collapsed: new Set<string>(), onToggle() {},
         project,
         view: { kind: "group", id: "shared-prefix-group-b" },
-        unavailable: false,
         onSelect: () => {},
-        onCreateGroup: () => {},
       }),
     );
     expect(nav).toContain("same · shared-prefix-group-a");

@@ -10,6 +10,16 @@
 > Applied projects remain browser-profile/origin local. Drafts/forms remain
 > session-only. Applied Undo/Redo history is session-only; drafts/forms remain separate.
 
+## Navigation toolbar refinements — 29 November 2026
+
+The [Increment 025 follow-up](../increments/025-group-navigation-and-token-filters.md#user-requested-toolbar-refinements--29-november-2026)
+moves Edit ramp before the creation buttons, removes row Ramp and sidebar New group
+actions, labels Search tokens and matches both filter backgrounds to it.
+Presentation typecheck, 24 focused tests and read-only live layout/background checks
+passed. Human visual acceptance pending; prior qualification limits remain unchanged.
+Existing staged work is preserved and these changes remain unstaged.
+Suggested commit: `fix: streamline token toolbar actions and filter fields`.
+
 ## Group-first navigation implementation authorized — 29 November 2026
 
 The user approved the [V1 proposal](../../prototypes/group-navigation-v1/DESIGN-V1.md)

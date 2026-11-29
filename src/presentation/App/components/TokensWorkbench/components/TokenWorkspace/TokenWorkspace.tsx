@@ -116,8 +116,6 @@ export function TokenWorkspace({
             <p className="text-caption text-muted-foreground mb-3" role="status">{visible.length} of {locationCount} tokens in this location</p>
             <TokenTable
               context={context}
-              onOpenRamp={onOpenRamp}
-              rampNavigationBlocked={blocked}
               creationParentLabel={
                 group === null
                   ? "Project root"
